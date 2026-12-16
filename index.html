@@ -2,7 +2,111 @@
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>在线演示 · 仙电造物 · XD FAB</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css">
+<style>*{box-sizing:border-box}html{--blue:#165bfa;--line:#dfe6f1;--ink:#10213d}body{margin:0;background:#f6f8fc;color:var(--ink);font:15px/1.65 "Microsoft YaHei",sans-serif}button,input,textarea,select{font:inherit;color:inherit}button,a{cursor:pointer;transition:.2s;text-decoration:none;color:inherit}button{border:0;background:none;padding:8px 12px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover,a:hover,.active{color:var(--blue);background:#edf4ff}svg{width:20px;height:20px;vertical-align:middle;flex-shrink:0}h1,h2,h3,p{margin:0 0 14px}h1{font-size:32px}h2{font-size:25px}h3{font-size:18px}small,.muted,footer{font-size:13px;color:#63748c}b{font-weight:600}.wrap{width:min(1180px,89%);margin:auto}.row,nav,.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bar{justify-content:space-between}header{background:white;border-bottom:1px solid var(--line)}header .bar{min-height:76px}.brand{display:flex;align-items:center;gap:9px;font-size:22px;font-weight:800;letter-spacing:1px}.brand svg{width:42px;height:44px}.brand small{display:block;letter-spacing:3px;font:700 11px Arial;letter-spacing:3px;color:#215be3}.brand div{line-height:1.27}nav{gap:30px}nav a{padding:25px 2px 21px;border-bottom:3px solid transparent;font-weight:500}nav a.on{color:var(--blue);border-color:var(--blue)}.primary,.primary:hover{background:var(--blue);color:white;padding:10px 20px;box-shadow:0 4px 12px #1354e528}.primary:hover{background:#0845cd}.outline{border:1px solid var(--line);background:white}.avatar{border-radius:50%;background:#deebff;color:#1956d3;font-weight:bold;width:38px;height:38px}.blue{color:var(--blue)}.hero{position:relative;isolation:isolate;background:linear-gradient(108deg,#f4f9ff,#deebfc);overflow:hidden}.hero:before{content:'';position:absolute;inset:0;background-image:radial-gradient(#a5bed86b 1px,transparent 1px);background-size:20px 20px;mask-image:linear-gradient(90deg,black,transparent 64%);z-index:-2}.hero:after{content:'';position:absolute;right:max(-5%,calc(50% - 735px));top:0;width:min(59%,820px);height:100%;background:none center center/cover;mask-image:linear-gradient(90deg,transparent,black 28%,black 91%,transparent);z-index:-1}.intro{padding:56px 0 48px;width:56%}.eyebrow{font:bold 12px Arial;letter-spacing:2px;color:#1a60e5;display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';width:34px;border-top:2px solid}.intro h1{font-size:clamp(36px,3.65vw,59px);letter-spacing:-1px;line-height:1.25;margin:18px 0 10px;font-weight:800}.intro p{color:#455b79;font-size:17px;margin-bottom:25px}.compose{border:1px solid #b9d0fd;background:#fffffff5;border-radius:19px;padding:16px 19px;box-shadow:0 10px 30px #164d9e12,0 0 0 4px #ffffff63}.compose:focus-within{border-color:var(--blue)}.compose textarea{background:none;padding:0;border:0;outline:none;resize:none;font-size:16px;height:65px}.compose button{padding:7px;font-size:14px}.compose .primary{border-radius:12px;width:42px;height:42px}.quick{margin-top:17px;gap:8px}.quick button{border:1px solid #d2dfef;border-radius:24px;background:#ffffffac;color:#3e5473;padding:6px 13px;font-size:13px}.quick button:hover{border-color:var(--blue)}.section{padding-top:35px}.section>.bar{margin-bottom:18px}.section h2{margin:0}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.card,.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 13px #142b5405;min-width:0}.card{display:block;text-align:left;padding:0}.card:hover{transform:translateY(-4px);box-shadow:0 9px 24px #132f5915}.photo{aspect-ratio:1.83;background-image:none;background-size:202% auto;background-position:var(--x) var(--y)}.card>div:last-child{padding:16px}.tag{display:inline-block;background:#edf4ff;color:#215abe;border-radius:6px;font-size:12px;padding:3px 8px}.green{background:#e5f8f2;color:#078069}.panel{padding:23px;margin-bottom:16px;overflow-wrap:anywhere}.tag.gray{color:#65768a;background:#eff2f6}footer{padding:38px 0 70px}.float{position:fixed;right:18px;bottom:23px;background:white;border:1px solid #dae2f0;box-shadow:0 5px 24px #1a335526;color:#1854d9;border-radius:30px}input,textarea,select{background:#fbfcff;border:1px solid #d6deeb;padding:10px 12px;border-radius:9px;width:100%;min-width:0;outline-color:var(--blue)}textarea{height:96px;resize:vertical}label{display:block;margin-bottom:14px;font-size:14px}label>*{display:block;margin-top:5px}input[type=checkbox]{width:auto;display:inline}dialog{border:none;color:inherit;border-radius:20px;padding:26px;width:min(550px,94vw);max-height:88dvh}dialog::backdrop{background:#0d21465e;backdrop-filter:blur(4px)}dialog .bar{margin-bottom:14px}#toast{position:fixed;bottom:46px;left:50%;transform:translateX(-50%);color:white;background:#13254b;padding:12px 22px;border-radius:10px;pointer-events:none;opacity:0}#toast.show{opacity:1}.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}.desk{grid-template-columns:172px minmax(0,1fr)}aside button{display:flex;width:100%;justify-content:start;margin-bottom:5px}.list{padding:15px 0;border-bottom:1px solid var(--line);white-space:pre-line;overflow-wrap:anywhere}.list:last-child{border:0}.bubble{background:#f1f5fa;padding:14px 18px;border-radius:16px;white-space:pre-wrap;width:fit-content;max-width:93%;margin:16px 0}.mine{background:#185df6;color:white;margin-left:auto}.log{max-height:43vh;min-height:200px;overflow:auto}.metric{font:600 34px Arial;display:block;margin-top:12px}.dark{background:linear-gradient(120deg,#122341,#15459a);color:white}.meter{height:8px;border-radius:5px;background:#418cff;margin:7px 0 17px}hr{border:0;border-top:1px solid var(--line);margin:20px 0}.pre{white-space:pre-wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.bell{position:relative}.bell:after{content:'';position:absolute;right:6px;top:6px;background:#f65c48;border:2px solid white;width:7px;height:7px;border-radius:50%}
+@media(max-width:1050px){nav{gap:14px}.grid{grid-template-columns:repeat(2,1fr)}.wrap{width:94%}.hero:after{right:-9%}.desk{grid-template-columns:140px minmax(0,1fr)}}
+@media(max-width:850px){nav{order:3;width:100%;justify-content:space-between;gap:0}nav a{padding:5px 0 10px;font-size:14px}header .bar{padding-top:10px;gap:6px}.split{display:block}.intro{width:68%}.hero:after{right:-16%}aside{display:flex;overflow:auto;margin-bottom:14px}aside button{white-space:nowrap}.panel{padding:16px}}
+@media(max-width:620px){.wrap{width:92%}.intro{padding:34px 0 26px;width:100%}.intro h1{font-size:31px;width:64%}.intro p{font-size:14px;width:60%;margin-bottom:20px}.hero:after{width:67%;height:195px;top:6px;right:-16%;mask-image:radial-gradient(ellipse,black 44%,transparent 73%)}.brand{font-size:18px}.brand svg{width:33px}.brand small{font-size:9px}.tools{gap:3px}.tools button{padding:7px;font-size:13px}.grid{gap:10px}.card>div:last-child{padding:11px}.card .bar{gap:4px}.card small{display:none}.quick button{font-size:12px;padding:5px 9px}.compose{padding:12px}.compose .row{gap:3px}.compose button{font-size:12px}.section{padding-top:23px}h1{font-size:24px}h2{font-size:21px}.float{bottom:10px}.panel .row{gap:5px}.metric{font-size:26px}.two{display:block}}
+.scroll{overflow:auto;margin-bottom:14px}table{width:100%;min-width:490px;border-collapse:collapse;font-size:14px}th{text-align:left;color:#536982;font-weight:500}td,th{padding:6px 3px}th:first-child{width:45px}th:nth-child(2){width:24%}th:nth-child(3){width:42%}td input{padding:9px 5px}.notice{color:#c23825}
+@media(max-width:620px){.eyebrow{font-size:0}.eyebrow:after{content:"XD FAB";font-size:12px}.intro h1 span{display:block}.intro h1{margin:10px 0}.hero:after{right:-13%}.intro{padding-top:23px}.intro p{font-size:13px}.quick{gap:5px}.quick button{padding:5px 7px}.tools svg{width:16px}}
+</style><style>html{color-scheme:dark;--blue:#cebeff;--line:#ffffff20;--ink:#f6f3fc}
+body{background:#090911;color:var(--ink);font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+header{background:#090911de;border-color:#ffffff10}
+.brand{letter-spacing:3px;font-weight:600;font-size:20px}.brand svg{width:48px;height:48px}.brand small{color:#b6accd;letter-spacing:5px;font-size:10px}
+nav{gap:35px}nav a{color:#b9b7c9;font-size:14px;border-bottom-width:1px}nav a.on{color:white;border-color:#d3bcff}
+a:hover,button:hover,.active{color:#fff;background:#ffffff0c}.brand:hover{background:none}.tools .blue{color:#e9e3fc;border:1px solid #ffffff26;border-radius:24px;font-size:13px;padding:6px 15px}
+.avatar{background:linear-gradient(130deg,#9880cc,#3e365b);color:white;font-weight:400}
+small,.muted,footer{color:#aaa8bc}
+.hero{background:#090911}.hero:before{background:radial-gradient(ellipse at 57% 55%,#4e33713b,transparent 63%);mask-image:none}
+.hero:after{background:url(electronics.webp) center/cover;width:min(74%,1080px);right:max(-7%,calc(50% - 890px));height:100%;top:0;mask-image:linear-gradient(90deg,transparent 1%,black 34%,black 90%,transparent),linear-gradient(transparent,black 12%,black 85%,transparent);mask-composite:intersect}
+.intro{width:50%;padding:78px 0 62px}
+.eyebrow{font:11px Georgia,serif;letter-spacing:3px;color:#e5cca3}.eyebrow:before{width:26px;border-top:1px solid}
+.intro h1{font:500 clamp(42px,4.7vw,74px)/1.25 "STZhongsong","SimSun",serif;margin:19px 0 13px;letter-spacing:2px;background:linear-gradient(110deg,#fff9ec 22%,#e9d2ff 66%,#aca1ff);color:transparent;background-clip:text}
+.intro p{color:#c3bdce;font-size:15px;margin-bottom:32px;letter-spacing:1.5px}
+.compose{border:1px solid transparent;background:linear-gradient(112deg,#191827f7,#201b32ef) padding-box,linear-gradient(125deg,#766889,#39334e,#b38de9) border-box;box-shadow:0 16px 40px #05020d50;border-radius:22px}.compose textarea::placeholder{color:#aba6bc}.compose .primary{border-radius:50%}
+.primary,.primary:hover{background:linear-gradient(120deg,#f5e5d0,#d4c0fe 64%,#a799ff);color:#1c1234;box-shadow:none;font-weight:600}.primary:hover{filter:brightness(1.1)}
+.quick button,.outline,.float{background:#191824;border:1px solid #ffffff26;color:#e1dfea}.quick button{background:#12121e;font-size:12px;color:#c1bccf}
+.float{box-shadow:0 10px 20px #0005}.section h2{font-size:23px;font-weight:500;letter-spacing:2px}
+.craft{position:relative;isolation:isolate;overflow:hidden;text-align:left;align-items:start;flex-direction:column;background:linear-gradient(110deg,#1e192e,#100f1b);border:1px solid #ffffff1f;border-radius:16px;padding:20px;height:196px;gap:0;color:#e1d5ff}
+.craft:nth-child(4n+2){color:#f7d8ad;background:linear-gradient(110deg,#271e20,#16131a)}
+.craft:nth-child(4n+3){color:#b0dfff;background:linear-gradient(110deg,#132436,#0f131f)}
+.craft:nth-child(4n){color:#f0b3e1;background:linear-gradient(110deg,#281b2e,#18111f)}
+.craft:hover{border-color:currentColor;transform:translateY(-3px)}.craft span{font:11px Georgia;letter-spacing:1px}.craft b{font-weight:500;color:white;margin-top:auto;font-size:19px}.craft small{margin-top:5px}.motif{height:110px;width:143px;position:absolute;right:4%;top:11%;filter:drop-shadow(0 0 10px currentColor);transition:.6s;z-index:-1}.craft:hover .motif{transform:scale(1.08) rotate(8deg)}
+.panel,.card,dialog{background:#13131f;color:#f3efff;border:1px solid var(--line)}
+input,textarea,select,.bubble{background:#0c0c16;border-color:#373444}.mine,.dark{background:linear-gradient(115deg,#3d2c60,#231d3e)}
+.tag,.tag.gray{background:#b59efa1a;color:#dacbfd}.tag.green{background:#16403d;color:#9bede3}
+th{color:#c6badb}td{border-top:1px solid var(--line);padding:12px 6px}tr.live{background:#48336a}.meter{background:linear-gradient(90deg,#a595ff,#eed6b7)}.wide{width:min(780px,94vw)}.notice{color:#ffb6b6}.list .bar{margin:0}
+.feed{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{display:block;width:100%;align-self:start}.art{width:100%;display:block;aspect-ratio:1.42;background:url(stories.webp) left center/303% auto;object-fit:cover}.art1{background-position:center}.art2{background-position:right center}.placeholder{background:#241e37;isolation:isolate;position:relative}.feed h3{margin:9px 0}.card small{display:block}.card:hover{background:#1e1c2d}dialog .art{margin-bottom:15px}
+@media(max-width:1050px){nav{gap:12px}.intro{width:55%}.hero:after{right:-13%}.feed{gap:10px}}
+@media(max-width:850px){.intro{width:62%}.hero:after{right:-17%}.feed{grid-template-columns:1fr 1fr}.brand svg{width:38px}.craft{padding:14px}.craft small{font-size:11px}.tools .blue{padding:6px 9px}}
+@media(max-width:620px){.brand{font-size:17px;letter-spacing:1px}.brand small{font-size:9px}.intro{width:100%;padding:205px 0 15px}.hero:after{width:100%;height:250px;right:0;background-size:cover;mask-image:linear-gradient(transparent,black 13%,black 69%,transparent)}.eyebrow{display:none}.intro h1{font-size:38px;width:100%;margin:0;text-align:center}.intro h1 span{display:inline}.intro p{width:100%;text-align:center;font-size:12px;letter-spacing:1px;margin:8px 0 21px}.quick{justify-content:center}.compose textarea{font-size:14px}.craft{height:164px;padding:11px}.craft .motif{height:78px;top:16%;width:95px}.craft b{font-size:16px}.craft span{font-size:9px}.feed{grid-template-columns:1fr}.section h2{font-size:19px}.section>.bar button{font-size:13px}nav a{font-size:13px}.grid{gap:9px}.tools{gap:2px}.tools .blue{font-size:12px}dialog{padding:17px}.craft small{line-height:1.25}.panel{padding:13px}}
+
+
+
+#draftRows{max-height:46vh;overflow:auto;padding-right:6px}#draftRows label{margin-bottom:0}#draftRows .list{padding:7px 0}#draftRows input{padding:6px 10px}.wide .row{margin-top:12px}#draftRows button{padding:5px 10px}.wide hr{margin:12px 0}#draftRows .list .bar{margin-bottom:4px}
+
+
+/* Workshop edition */
+html,body,body *{font-family:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+body{background:#0b0c10}
+.intro h1,.eyebrow,.craft span,.metric,.brand small{font-family:inherit}
+.intro h1{font-weight:700;letter-spacing:-.035em;background-image:linear-gradient(100deg,#fff 20%,#ffdbac 68%,#ef9750)}
+.intro p{letter-spacing:.05em}.eyebrow{font-weight:600;color:#ffba77}
+.hero{background:#0b0c10}.hero:before{background:radial-gradient(ellipse at center,#60301433,transparent 65%)}
+.hero:after{right:max(-5%,calc(50% - 855px));width:min(71%,1050px);mask-image:linear-gradient(90deg,transparent,black 37%,black 91%,transparent),linear-gradient(transparent,black 13%,black 74%,transparent);mask-composite:intersect}
+.compose{background:linear-gradient(125deg,#191a20fa,#212026f7) padding-box,linear-gradient(120deg,#83746b,#38363c,#c48854) border-box}
+html{--blue:#ffc48a}.primary,.primary:hover{background:linear-gradient(125deg,#ffe0ac,#ffad62);color:#361e0f}
+.active,.tag{background:#ffab501c;color:#ffd1a5}.avatar{background:#553d32;color:#ffdab8}
+.craft,.craft:nth-child(n){display:flex;align-items:stretch;justify-content:start;padding:0;height:auto;color:#f6f5f4;background:#15161d}
+.toolpic,.art.em{overflow:hidden;position:relative;aspect-ratio:1.85}
+.toolpic:before,.art.em:before{content:"";position:absolute;inset:0;background-image:url(processes.webp);background-size:400% 400%;background-position:calc(var(--cx)*100%/3) calc(var(--cy)*100%/3);height:auto;aspect-ratio:1.599;top:50%;transform:translateY(-50%) scale(1.055);transition:transform .35s}
+.craft:hover .toolpic:before{transform:translateY(-50%) scale(1.12)}
+.toolinfo{padding:17px 18px 20px}.toolinfo b{display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:600}.toolinfo b svg{width:17px;color:#ffbc79}
+.toolinfo small{display:block;line-height:1.65;color:#babcc7;font-size:14px}
+.feed .card{align-self:stretch;display:flex;flex-direction:column;justify-content:flex-start;gap:0}
+.feed .card>div:last-child{width:100%;flex:1;display:flex;flex-direction:column}.feed .bar{margin-top:auto}.teaser{font-size:14px;color:#c2c3cf;line-height:1.75}
+.art.em{aspect-ratio:1.68;background:none}.art.em:before{background-image:url(magnetism.webp);aspect-ratio:1.5;background-size:200% 300%;background-position:calc(var(--cx)*100%) calc(var(--cy)*50%)}
+.placeholder{display:grid;place-items:center;color:#f6ceab;background:linear-gradient(140deg,#483021,#14141b)}
+.tabs{margin:16px 0 24px;gap:6px}.tabs button{padding:7px 14px}.notebook{margin:18px 0;padding:13px;background:#ffffff06;border-radius:10px}.notebook summary{cursor:pointer;color:#ffcf98}.notebook[open] summary{margin-bottom:15px}.tag:empty{display:none}
+@media(max-width:1050px){.hero:after{right:-11%}.toolinfo{padding:13px}}
+@media(max-width:620px){.hero:after{right:0;width:100%;height:233px;background-position:center 45%;mask-image:linear-gradient(transparent,black 12%,black 65%,transparent)}.intro{padding-top:198px}.toolinfo{padding:10px 11px 14px}.toolinfo b{font-size:15px}.toolinfo small{font-size:12px;line-height:1.6}.toolinfo svg{display:none}.tabs{gap:3px}.tabs button{font-size:13px;padding:6px 9px}.quick button{padding:5px 7px;font-size:11px}.float{bottom:8px;right:8px;padding:6px 10px}}
+
+
+/* XD FAB 0.4 · rounded circuit pads and stacked fabrication layers */
+header .bar{min-height:85px}
+header .brand{gap:10px;font-size:24px;letter-spacing:2px;font-weight:700}
+header .brand svg{width:69px;height:69px}
+header .brand small{font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:7px;color:#ffce93;margin-top:2px}
+.hero:after{background-position:52% 54%}
+.art.build:before{background-image:url(fabrication.webp)}
+.feed .bar small{max-width:75%}
+@media(max-width:990px){header .brand{gap:5px;font-size:21px}header .brand svg{width:57px;height:57px}header .brand small{letter-spacing:5px}}
+@media(max-width:620px){header .brand{font-size:18px}header .brand svg{width:47px;height:47px}header .brand small{font-size:9px;letter-spacing:4px}.hero:after{background-position:52% 52%}}
+@media(max-width:365px){header .brand{gap:3px;font-size:16px}header .brand svg{width:40px;height:40px}.tools .blue{padding:5px}}
+
+
+dialog.viewer{width:min(1120px,96vw);max-width:96vw;max-height:94dvh;overflow:auto;padding:22px}
+.modelbox small{color:#aeb8cd;line-height:1.7}
+.modelgrid{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;margin:14px 0}
+#modelview{width:100%;height:auto;touch-action:none;cursor:grab;border-radius:14px}
+#modelview:active{cursor:grabbing}
+#shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-height:530px;overflow:auto;align-content:start}
+#shots img{display:block;width:100%;cursor:pointer;border-radius:10px}
+#shots img:hover{outline:1px solid #ffc789;outline-offset:-2px}
+#shots label{font-size:13px;display:inline-flex;align-items:center;gap:6px;margin:5px 0;cursor:pointer}
+#shots input{width:16px;height:16px;accent-color:#ffc789}
+.modelbox .row,.modelbox .bar{flex-wrap:wrap;gap:8px}
+.modelbox .row{margin:8px 0}
+.modelbox .cut>*{width:45%;accent-color:#ffc789}
+@media(max-width:760px){.modelgrid{grid-template-columns:1fr}#shots{max-height:260px;grid-template-columns:repeat(3,minmax(0,1fr))}dialog.viewer{padding:13px}.modelbox .bar{flex-direction:column}}
+
+
+.materials,.pending{margin:14px 0;padding:14px;border:1px solid #393b48;border-radius:14px;background:#11131c;overflow-wrap:anywhere}
+.materials .bar,.materials .row{flex-wrap:wrap;gap:8px}
+.materials .list{padding:10px 0}
+.materials small,.pending small{color:#afb8ce}
+.materials label{margin:0;font-size:14px}
+.materials button,.pending button{font-size:13px}
+</style>
 <body><script>
 window.reviewMode=true
 function exportOpinions(){
@@ -13,5 +117,1200 @@ function exportOpinions(){
  a.download='仙电造物-审阅意见.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 </script><header></header><main></main><dialog></dialog><div id="toast" role="status"></div>
-<script src="catalog.js"></script><script src="workflow.js"></script><script src="community.js"></script><script src="pdf-bundle.js"></script><script src="attachments.js"></script><script src="materials.js"></script><script src="model.js"></script><script src="ai.js"></script><script src="app.js"></script>
-<script src="examples.js"></script></body></html>
+<script>// Each row describes one operation, a suggested resource and its inspection point.
+const families=[
+ ['3D 打印','ADDITIVE',[
+ ['熔融沉积成形','拓竹 H3C','核对打印方向、轮廓及层间完整性'],
+ ['光固化成形','DLP 光固化打印机','核对细节与尺寸收缩'],
+ ['清洗与二次固化','清洗固化一体机','检查残留与翘曲']]],
+ ['CNC 机加工','SUBTRACTIVE',[
+ ['坯料粗加工','数控加工中心','核对基准与加工余量'],
+ ['轮廓精铣','三轴 CNC','复核关键配合面'],
+ ['孔位精加工','数控钻铣机','按图检查孔距与孔径']]],
+ ['电路与图案印刷','PRINTING',[
+ ['平面图形印刷','丝网印刷机','检查边缘与连续性'],
+ ['曲面直写','多轴电子直写平台','检查曲面定位与图形完整性'],
+ ['印层固化','控温热台','核对材料规范与附着情况']]],
+ ['SMT 贴片','JOINING',[
+ ['焊膏印刷','锡膏印刷台','核对焊盘覆盖情况'],
+ ['元件贴装','贴片机','核对位号、极性与方向'],
+ ['回流焊接','回流焊炉','检查焊点、桥连与偏移'],
+ ['焊点检查','自动光学检测仪','按装配图核对缺件和焊点外观']]],
+ ['芯片封装','PACKAGING',[
+ ['固晶定位','显微定位台','核对位置和方向'],
+ ['引线键合','S-450W 楔焊键合机','检查互连与线形'],
+ ['点胶封装','BY983A 点胶阀','检查胶层覆盖与溢胶'],
+ ['封装固化','控温热台','核对胶材固化记录']]],
+ ['整机组装','ASSEMBLY',[
+ ['结构试装','装配工装','核对间隙、干涉及装配方向'],
+ ['线束连接','压接与导通工装','核对端口与连线'],
+ ['整机合装','扭矩工具与装配台','检查紧固与活动范围']]],
+ ['激光切割与打标','CUTTING',[
+ ['轮廓切割','激光切割机','检查切边与外形'],
+ ['胶膜半切','定位模切机','核对底纸与开窗'],
+ ['激光标记','UV 打标机','复核位置与清晰度']]],
+ ['打磨与表面处理','FINISHING',[
+ ['去支撑与修整','精修工具组','去除残留并保护配合面'],
+ ['去毛刺','倒角与研磨工具','检查锐边和划伤'],
+ ['表面抛光','抛光台','核对光泽与纹理'],
+ ['阳极氧化','阳极氧化线','核对色板及膜层要求']]],
+ ['涂层与贴膜','LAMINATION',[
+ ['涂布成膜','薄膜涂布机','检查膜厚一致性'],
+ ['对位贴合','视觉对位压合机','检查气泡与偏移']]],
+ ['电子刺绣','TEXTILES',[
+ ['导电纱刺绣','电子刺绣机','核对走线连续性'],
+ ['织物定形','热压机','检查形变与柔性']]],
+ ['检测与调试','METROLOGY',[
+ ['尺寸复核','卡尺 / 影像测量仪','记录图纸关键尺寸实测值'],
+ ['显微检查','光学显微镜','检查外观与连接缺陷'],
+ ['电气测试','万用表与测试夹具','核对导通与绝缘要求'],
+ ['功能联调','功能测试工装','按确认功能清单逐项验证']]],
+ ['PCB 制板','PCB',[
+ ['线路成像与蚀刻','板厂成像与蚀刻线','按制板文件核对线路图形'],
+ ['多层压合','板厂层压机','确认叠层顺序与厚度'],
+ ['钻孔与孔金属化','板厂钻孔与沉铜线','核对孔位及层间连接'],
+ ['阻焊与字符印刷','板厂阻焊及字符设备','核对开窗、位号和方向'],
+ ['表面处理与成型','板厂表面处理及分板设备','核对焊盘表面及板框尺寸'],
+ ['裸板电测','飞针测试机','按网络表检查开短路']]],
+ ['芯片制造','WAFER',[
+ ['晶圆加工与流片','晶圆代工线（工艺平台待确认）','由合作方核对版图版本、工艺平台与交付批次'],
+ ['晶圆电测','探针台与芯片测试系统','按测试清单归档晶圆测试结果'],
+ ['晶圆切割','晶圆划片机','确认裸片外形、边缘与编号']]],
+ ['手工焊接与返修','SOLDER',[
+ ['手工焊接','温控焊台','目检焊点与导通'],
+ ['器件拆换','返修工作台','核对替换件和焊盘完整性']]]
+]
+const names=families.map(x=>x[0])
+const ops=families.flatMap(([family,,steps],group)=>steps.map(([name,device,check],idx)=>({group,key:group+'-'+idx,family,name,device,check})))
+const caps=families.map(([name,,steps])=>[name,steps[0][1],'待验证',steps.map(x=>x[0]).join(' · ')])
+const op=k=>({...ops.find(x=>x.key===k)})
+const matchers=[/打印|增材|pla|stl|3mf|petg|树脂/i,/铝合金|机械加工|cnc|结构件|铣|减材|机加工/i,/丝印电路|印刷电子|电路印刷|导电印刷|直写/,/SMT|贴片|回流焊|装联/i,/封装|键合|微组装/,/总装|整机|合装|(?<!微)组装|试装/,/激光|模切|裁切/,/抛光|氧化|去毛刺|打磨/,/贴合|涂布|贴膜/,/刺绣|织物/,/复核|测量|检测/,/pcb|制板|打板|裸板|电路板|gerber/i,/流片|晶圆|芯片制造|制造芯片|芯片加工|芯片打样/,/手焊|手工焊|焊接|返修|拆换/]
+function inferGroups(text){
+ const groups=new Set(matchers.flatMap((r,i)=>r.test(text)?[i]:[]))
+ if(/不用贴片|无需贴片|不贴片|只做裸板/.test(text))groups.delete(3)
+ if(/已有.{0,6}(pcb|板)|来板|自备.{0,4}板|不(用|需要)?制板|无需制板|只(做|要)?(贴片|焊接|smt)/i.test(text))groups.delete(11)
+ if(groups.has(3)&&!/手焊|手工|返修|拆换/.test(text))groups.delete(13)
+ return groups
+}
+function recommend(d){
+ const text=[d.title,d.material,d.info].join(' ')
+ const groups=inferGroups(text)
+ const primary=names.indexOf(d.kind)
+ if(primary>=0)groups.add(primary)
+ if(d.preferred)groups.add(op(d.preferred).group)
+ const route=[]
+ const add=(...ids)=>route.push(...ids)
+ if(groups.has(0))add(...(/树脂|光固化|DLP/i.test(text)||/^0-[12]$/.test(d.preferred)?['0-1','0-2']:['0-0']),'7-0')
+ if(groups.has(1)){add('1-0','1-1');if(/孔/.test(text))add('1-2');add('7-1')}
+ if(groups.has(6))add(/胶膜/.test(text)?'6-1':/标记/.test(text)?'6-2':'6-0')
+ if(/抛光/.test(text))add('7-2')
+ if(/氧化/.test(text))add('7-3')
+ if(groups.has(7)&&!route.some(k=>k.startsWith('7-')))add('7-1')
+ if(groups.has(8))add('8-0','8-1')
+ if(groups.has(2))add(/曲面/.test(text)?'2-1':'2-0','2-2')
+ if(groups.has(9))add('9-0','9-1')
+ if(groups.has(11)){
+ add('11-0')
+ if(/多层|四层|六层|八层|[4-9]层/.test(text)||d.preferred==='11-1')add('11-1')
+ add('11-2','11-3','11-4','11-5')
+ }
+ if(groups.has(12))add('12-0','12-1','12-2')
+ if(groups.has(4))add('4-0','4-1','4-2','4-3')
+ if(groups.has(3))add('3-0','3-1','3-2','3-3')
+ if(groups.has(13)){
+ if(/返修|拆换/.test(text)||d.preferred==='13-1')add('13-1')
+ add('13-0')
+ }
+ if(groups.has(5)){add('5-0');if(groups.has(3)||/线束/.test(text))add('5-1');add('5-2')}
+ if(d.preferred&&!route.includes(d.preferred))add(d.preferred)
+ if(groups.has(0)||groups.has(1)||groups.has(6)||groups.has(10))add('10-0')
+ if([2,3,4,9,13].some(i=>groups.has(i)))add('10-1','10-2')
+ if(groups.has(5))add('10-3')
+ return [...new Set(route)].map(op)
+}
+function plan(d){return '推荐工艺草案 · '+(recommend(d).map(x=>x.name).join(' → ')||'请先选定工艺方向')}
+const logo=`<svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="plate" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff9ee"/><stop offset=".5" stop-color="#ffda96"/><stop offset="1" stop-color="#ff9842"/></linearGradient>
+  <linearGradient id="rail"><stop stop-color="#f98943"/><stop offset=".55" stop-color="#ffe4c2"/><stop offset="1" stop-color="#f39b47"/></linearGradient>
+ </defs>
+ <g stroke="url(#rail)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 40 34 54Q40 57 46 54L72 40"/>
+  <path d="M8 52 34 66Q40 69 46 66L58 59"/>
+ </g>
+ <circle cx="66" cy="55" r="4.3" fill="#ffe5b6"/>
+ <path fill="url(#plate)" d="M8 23 33 9Q40 5 47 9L72 23Q80 28 72 33L47 47Q40 51 33 47L8 33Q0 28 8 23Z"/>
+ <g stroke="#291d21" stroke-linecap="round" stroke-width="5.5">
+  <path d="M24 19C36 19 44 37 56 37M24 37C36 37 44 19 56 19"/>
+ </g>
+ <g fill="#291d21"><circle cx="24" cy="19" r="4.1"/><circle cx="56" cy="19" r="4.1"/><circle cx="24" cy="37" r="4.1"/><circle cx="56" cy="37" r="4.1"/></g>
+ </svg>`
+// Presentation order is independent of persisted operation keys.
+const tiles=[
+ [0,'定制工装、复杂结构、玩具手办'],
+ [1,'铝合金支架、精密夹具、散热底座'],
+ [11,'天线板、传感器小板、多层控制板'],
+ [3,'给电路板贴元件，试装小批量样板'],
+ [12,'传感芯片、测试芯片和研究用裸片的流片打样'],
+ [13,'焊排针、接线束、换接口，修复样板上的虚焊'],
+ [4,'把裸芯片接到基板上，做成可安装的微型模块'],
+ [5,'组装桌面机器人、交互装置和带外壳的电子样机'],
+ [6,'切亚克力面板、做镂空模型、刻铭牌和编号'],
+ [7,'修整打印件、给金属件倒角抛光或做彩色表面'],
+ [2,'在薄膜或曲面外壳上印触摸按键、线路和电极'],
+ [8,'制作防护贴膜、异形背胶和多层传感贴片'],
+ [9,'把导电线绣进手套、布艺开关和发光服饰'],
+ [10,'检查零件尺寸、电路通断和整机功能，定位装配问题']
+]
+function cards(n=4){
+ return '<div class="grid">'+tiles.slice(0,n).map(([i,use],j)=>`<button class="craft" onclick="about(${i})"><div class="toolpic t${j}" style="--cx:${j%4};--cy:${Math.floor(j/4)}"></div><div class="toolinfo"><b>${names[i]} ${icon('next')}</b><small>${use}</small></div></button>`).join('')+'</div>'
+}
+function about(i){
+ modal(names[i],'<p>'+tiles.find(t=>t[0]===i)[1]+'</p><p class="muted">'+(i===12?'芯片流片按合作方工艺平台评估。封装、贴片可单独选择。':i===11?'制板交付裸板。需要装元件时，请同时说明 SMT 或手焊需求。':'选择工序，带入制造助手')+'</p>'+ops.filter(x=>x.group===i).map(x=>`<div class="list bar"><div><b>${x.name}</b><br><small>${x.device}</small></div>${btn('选用',"start("+i+",'"+x.key+"')")}</div>`).join('')+'<hr>'+pri('咨询这类工艺','start('+i+')'))
+}
+function start(i,k){const c=newChat(i);c.draft.preferred=k||'';c.draft.title=k?op(k).name:'';c.log.push(caps[i][3]+'。请描述样件和要求。');save();go('chat')}
+function home(){files=[];return `<div class="hero"><div class="wrap"><div class="intro"><div class="eyebrow">XIDIAN　 /　 FABRICATION STUDIO</div><h1>让想象<span>，</span>成形。</h1><p>仙电造物　·　从灵感到实物的智能制造工坊</p>${compose()}<div class="row quick">${[0,11,3,12].map(i=>btn(names[i],'start('+i+')')).join('')}</div></div></div></div>`+section('制造能力',cards(),btn('探索全部工艺 '+icon('next'),"go('cap')",'blue'))+section('造物社区',feed(6),btn('进入社区 '+icon('next'),"go('cases')",'blue'))}
+function gallery(ex){return ex?community():section('制造能力','<p class="muted">从想做的东西找到工艺，点开查看工序与设备建议。图片均为示意。</p>'+cards(tiles.length))}
+
+
+if(typeof module!=='undefined') module.exports={ops,names}
+</script><script>// Independent prototype data. A signed revision always refers to a frozen list of operations.
+let edit=null, inbox=''
+const chief='工艺总负责人'
+function reviewers(rows){return [...new Set([...rows.map(r=>r.family+'负责人'),chief])]}
+function change(t,status,event){
+ t.status=status;t.history.unshift(now()+' · '+event)
+ notify('XD-'+t.id+' · '+event);render()
+}
+function submitTask(d){
+ if(filing||parsing)return toast('请等待文件处理完成')
+ if(sourceFiles.length)return toast('还有待处理的原件，请先发送、仅留档或移除')
+ if(!d.title.trim())return toast('请填写名称')
+ if(page==='chat')d.preferred=current().draft.preferred
+ const suggestion=page==='chat'&&current()?.suggestion
+ const same=suggestion&&suggestion.fingerprint===fingerprint(d)
+ if(waiting)return toast('请等 AI 返回工艺建议')
+ edit={d,rows:same?suggestion.steps.map(op):recommend(d),origin:same?suggestion.model+' 推荐草案':suggestion?'需求单有修改，当前按本地规则重新匹配':'本地规则草案'}
+ editor()
+}
+function editor(){
+ modal(edit.t?'修订工艺方案':'确认推荐工艺表',`<p>${esc(edit.d.title)} · ${esc(edit.d.material||'材料待议')} · ${esc(edit.d.qty||'待定')} 件</p>
+ <p class="muted">${esc(edit.origin||"人工修订")}。请核对工序顺序、设备和检查要求。设备为候选资源，需由负责人核实。</p>
+ ${!edit.t&&page==='chat'?'<p>随工单送审的原件 · '+(current().materials||[]).map(f=>esc(f.name)).join('、')+'</p>':''}<div id="draftRows"></div><div class="row"><select id="choose" style="flex:1">${ops.map(o=>'<option value="'+o.key+'">'+o.family+' / '+o.name+'</option>').join('')}</select>${btn('＋ 加一道',"edit.rows.push(op($('#choose').value));draftRows()")}</div><hr>
+ ${edit.t?field('调整说明','reason','','area'):''}<div class="bar"><small id="count"></small>${pri(edit.t?'发回需求方确认':'确认工艺并送审','commitPlan()')}</div>`)
+ dlg.classList.add('wide');draftRows();dlg.scrollTop=0
+}
+function draftRows(){
+ $('#draftRows').innerHTML=edit.rows.map((r,i)=>`<div class="list"><div class="bar"><b>${i+1}　${r.name}</b><div>${btn('↑','moveRow('+i+',-1)','')}${btn('↓','moveRow('+i+',1)','')}${btn('移除','edit.rows.splice('+i+',1);draftRows()','')}</div></div><div class="two"><label>推荐设备<input value="${esc(r.device)}" oninput="edit.rows[${i}].device=this.value"></label><label>检查要求<input value="${esc(r.check)}" oninput="edit.rows[${i}].check=this.value"></label></div></div>`).join('')||'<p>暂时无法判断工艺。可手动添加，或返回补充用途和材料。</p>'
+ $('#count').textContent=edit.rows.length+' 道工序 · '+reviewers(edit.rows).length+' 位会签人'
+}
+function moveRow(i,k){let j=i+k,a=edit.rows;if(a[j]){[a[i],a[j]]=[a[j],a[i]];draftRows()}}
+function commitPlan(){
+ const {d,t,rows}=edit
+ if(!rows.length||rows.some(r=>!r.device.trim()||!r.check.trim()))return toast('至少添加一道工序并填写设备和检查要求')
+ if(t){
+ const reason=$('[name=reason]').value.trim()
+ if(!reason)return toast('请说明调整原因')
+ t.archive.unshift({v:t.v,rows:t.rows,signs:t.signs,quote:t.quote,reason})
+ t.v++;t.rows=rows;t.signs={};t.quote=null;t.eta='';t.cost='';t.route='待评估';t.device='';t.reason=reason
+ change(t,'方案复核','工艺修订 V'+t.v+' · '+reason)
+ }else{
+ const id=Date.now()
+ const order={...d,materials:page==='chat'?[...current().materials||[]]:[],id,owner:d.owner||db.user,v:1,history:[],rows,archive:[],signs:{},messages:[],step:0,route:'待评估'}
+ db.tasks.unshift(order)
+ if(page==='chat'){current().task=id;current().draft=d}
+ dispatch(order);go((page==='admin'?'admin/':'task/')+id)
+ }
+}
+function dispatch(t){
+ t.signs={}
+ change(t,'工艺评估','V'+t.v+' 需求方确认，已分派至 '+reviewers(t.rows).join('、'))
+}
+function sheet(rows,progress=-1){
+ return '<div class="scroll"><table><thead><tr><th>序</th><th>工序</th><th>推荐设备</th><th>检查要求</th></tr></thead><tbody>'+rows.map((r,i)=>`<tr class="${progress===i?'live':''}"><td>${i+1}</td><td>${esc(r.name)}<br>${tag(progress<0?r.family:i<progress?'完成':i===progress?'进行中':'待加工',i<progress?'green':'')}</td><td>${esc(r.device)}</td><td>${esc(r.check)}</td></tr>`).join('')+'</tbody></table></div>'
+}
+function exportSheet(){
+ const rows=[['序号','工序','设备','检查要求'],...task().rows.map((r,i)=>[String(i+1),r.name,r.device,r.check])]
+ const csv=rows.map(row=>row.map(v=>'"'+v.replace(/^([=+@\-\s])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='XD-'+task().id+'-V'+task().v+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function sign(i){
+ const t=task(),all=reviewers(t.rows),person=all[i]
+ if(!person||t.status!=='工艺评估'||t.signs[person])return
+ t.signs[person]=now()
+ change(t,all.every(p=>t.signs[p])?'待报价':'工艺评估',person+' 通过 V'+t.v)
+}
+function quote(d){
+ const t=task()
+ if(t.status!=='待报价'||!reviewers(t.rows).every(p=>t.signs[p]))return
+ t.route=d.route;t.device=d.device;t.cost=d.cost;t.eta=d.eta;t.quote=d
+ change(t,'订单确认','已发出报价 ¥'+d.cost+' · '+d.eta+' · '+d.changes)
+}
+function advance(ad){
+ const t=task()
+ if(!reviewers(t.rows).every(p=>t.signs[p])||!t.quote)return
+ if(!ad&&t.owner===db.user&&t.status==='订单确认')return change(t,'待开工','需求方确认 V'+t.v+' 方案、报价与交付日')
+ if(!ad)return
+ if(t.status==='待开工')change(t,'加工中','开工 · '+t.rows[0].name)
+ else if(t.status==='加工中'){
+ const prev=t.rows[t.step++].name
+ change(t,t.step===t.rows.length?'待交付':'加工中','完成 '+prev+(t.rows[t.step]?'，进入 '+t.rows[t.step].name:'，等待交付'))
+ }else if(t.status==='待交付')change(t,'已完成','负责人已交付')
+}
+function talk({msg}){let t=task();if(!msg.trim())return;t.messages.unshift({who:page==='admin'?'制造团队':db.user,msg,time:now()});notify('项目新消息 · '+t.title);render()}
+function actionPanel(t,ad){
+ let s=t.status,html='',all=reviewers(t.rows)
+ if(s==='方案复核')html=ad?'等待需求方确认新版工艺。':pri('确认新版并重新送审','dispatch(task())')
+ if(s==='工艺评估'||s==='待报价'){
+ html=(ad?'<small>模拟各角色独立会签，全部通过才可报价。</small>':'')+all.map((p,i)=>'<div class="bar list">'+p+(t.signs[p]?tag('已通过','green'):ad?btn('通过','sign('+i+')'):tag('待签'))+'</div>').join('')
+ if(s==='待报价'&&ad)html+='<hr>'+form('quote',field('执行方式','route','',['内部','外协','内外协结合'])+field('执行设备 / 厂商','device',t.rows[0].device,null,'required')+field('对客总报价（元）','cost','',null,'required type="number" min="0" step="0.01"')+field('预计交付日','eta','',null,'required type="date" min="'+new Date(Date.now()+28800000).toISOString().slice(0,10)+'"')+field('调整说明 / 交付条件','changes','无','area','required'),'发送报价与交期')
+ }
+ if(t.quote)html+='<p>报价　¥ '+esc(t.cost)+'<br>交付　'+esc(t.eta)+'<br>'+esc(t.route)+' · '+esc(t.device)+'<br>调整说明　'+esc(t.quote.changes)+'</p>'
+ if(s==='订单确认')html+=ad?'等待需求方确认订单。':pri('确认方案、报价和交期','advance(false)')+btn('请求调整',"change(task(),'待调整','需求方请求调整，请在项目沟通中补充意见')")
+ if(s==='待调整')html+='等待负责人修订。'
+ if(ad&&['工艺评估','待报价','订单确认','待调整','方案复核'].includes(s))html+='<hr>'+btn('修订工艺并重新确认','edit={d:task(),t:task(),rows:structuredClone(task().rows)};editor()')
+ if(ad&&['待开工','加工中','待交付'].includes(s))html+=pri(s==='加工中'?'完成 · '+esc(t.rows[t.step].name):s==='待开工'?'启动加工':'确认交付','advance(true)')
+ if(!ad&&s==='已完成')html+=btn('评价服务',"feedback('制造服务')")
+ return html
+}
+function detail(ad=false){
+ const t=task()
+ if(!t||!ad&&t.owner!==db.user)return tasks()
+ if(t.legacy||!t.rows)return section('旧版记录','<div class="panel">'+esc(t.title)+' · '+esc(t.status)+'<p>'+esc(t.info)+'</p>'+btn('复制为新方案','copyLegacy()')+'</div>')
+ const progress=['加工中','待交付','已完成'].includes(t.status)
+ return section(ad?'工艺与订单':'我的项目',`<div class="split"><div>
+ <div class="panel"><div class="bar"><small>XD-${t.id} · ${esc(t.owner)}</small>${tag(t.status)}</div><h2>${esc(t.title)}</h2>
+ <p>${esc(t.material||'材料待议')} · ${esc(t.qty||'待定')} 件　期望交付 ${esc(t.due||'待协商')}</p><p class="pre muted">${esc(t.info)}</p>
+ ${materialPanel(t)}
+ ${t.reason?'<p>本版调整 · '+esc(t.reason)+'</p>':''}
+ <div class="bar"><h3>${progress?'加工进度':'工艺确认'} · V${t.v}</h3>${btn('导出 CSV','exportSheet()')}</div>
+ ${progress?'<p>已完成 '+t.step+' / '+t.rows.length+' 道工序　'+(t.rows[t.step]?.name||'全部完成')+'</p><div class="meter" style="width:'+100*t.step/t.rows.length+'%"></div>':''}
+ ${sheet(t.rows,progress?t.step:-1)}
+ ${t.archive.map(a=>'<details><summary>历史 V'+a.v+' · '+Object.keys(a.signs).length+' 人签署</summary>'+sheet(a.rows)+esc(Object.keys(a.signs).join('、'))+'</details>').join('')}</div>
+ <div class="panel"><h3>项目记录</h3>${t.history.map(x=>'<div class="list">'+esc(x)+'</div>').join('')}</div></div>
+ <div><div class="panel"><h3>${esc(t.status)}</h3>${actionPanel(t,ad)}</div><div class="panel"><h3>项目沟通</h3>${form('talk',field('','msg','','area','required placeholder="补充细节或提出调整…"'),'发送留言')}${t.messages.map(m=>'<div class="list"><small>'+esc(m.who)+' · '+m.time+'</small><br>'+esc(m.msg)+'</div>').join('')}</div></div></div>`,btn(ad?'切换至需求方':'模拟审核',"go('"+(ad?'task':'admin')+"/"+t.id+"')"))
+}
+function copyLegacy(){
+ const {title,qty,material,due,owner,info}=task()
+ submitTask({title,qty,material,due,owner,info,kind:'待评估'})
+}
+function queue(a){
+ const pending=a.filter(t=>t.status==='工艺评估')
+ const roles=[...new Set(pending.flatMap(t=>reviewers(t.rows)))]
+ if(!roles.includes(inbox))inbox=''
+ return field('模拟负责人收件箱','role',inbox||'所有待签',['所有待签',...roles],'onchange="inbox=this.value;render()"')+list(pending.filter(t=>!inbox||reviewers(t.rows).includes(inbox)&&!t.signs[inbox]),true)
+}
+</script><script>const studies=[
+ {art:9,title:'把天线绣进衣服里',author:'俄亥俄州立大学',process:'射频天线 · 导电纱刺绣',url:'https://news.osu.edu/news/2016/04/13/computers-in-your-clothes-a-milestone-for-wearable-electronics/',
+ summary:'把天线图形变成针迹，让布料同时承担支撑和布线的作用。',principle:'导电线绣出的图形可以成为天线。形状会影响工作频率，因此拐角和边缘能否准确绣出，也是电气设计的一部分。',parts:'织物基底、含金属的导电纱线、电脑刺绣机。',steps:'先将线路轮廓转成刺绣路径，再用细导电线在布面上逐段绣出图形。团队把刺绣精度推进到 0.1 毫米量级。',lesson:'给同一件样品做平铺、卷曲两种展示。把布面照片与测试曲线对应起来，看看穿戴时的弯曲会带来什么变化。',question:'如果把图形放在袖口，哪些位置最容易被反复拉伸？'},
+ {art:10,title:'金箔纹身也能当触控板',author:'MIT Media Lab × 微软研究院',process:'柔性电子 · 金箔转印',url:'https://duoskin.media.mit.edu/',
+ summary:'DuoSkin 把金箔切成电极和引线，做成能贴合皮肤的临时电子贴。',principle:'金箔既是装饰，又能导电。团队分别展示了触摸输入、视觉输出和无线通信三类样品。',parts:'金属箔、转印基材、图形模板与电子模块。',steps:'将设计图案制成模板，用它限定金箔覆盖的区域，再把图案转移到临时贴纸上。根据交互功能接入对应的电子模块。',lesson:'先在弯曲的透明片上试做触控滑条，把电极边界做成一组渐变的菱形，观察弯折后哪些转角容易断开。',question:'怎样让引线也成为图案的一部分？'},
+ {art:11,title:'靠折痕撑起来的一盏灯',author:'Studio Snowpuppe',process:'折纸艺术 · 压痕与手工折叠',url:'https://www.studiosnowpuppe.com/en/products/signature-folded-paper-origami-lamp/',
+ summary:'机器先压出精确折线，手工再把一张平纸折成有明暗层次的立体灯罩。',principle:'折面角度改变了光线穿过纸张时的明暗分布。重复的折痕既形成外形，也决定了点亮后能看见的节奏。',parts:'灯罩纸、压痕设备与手工折叠工位。',steps:'设计展开图，机器压出折线，再依次手折、收拢成形。机械压痕保证相邻单元的边界能对齐。',lesson:'用同样大小的纸做两组不同折距的样片，在相同光源下拍一张并排照片，比较阴影、轮廓和收拢后的直径。',question:'折痕疏密渐变时，灯罩能否自然形成曲面？'},
+ {art:12,title:'一个旋钮，转出不同的挡位感',author:'Scott Bezek · SmartKnob',process:'自动控制 · 电机闭环与装配',url:'https://github.com/scottbez1/smartknob',
+ summary:'换一套控制参数，同一只旋钮就能在自由旋转和逐格定位之间切换。',principle:'磁编码器测量旋转位置，控制器根据角度调整无刷电机的反馈力矩，产生虚拟挡位和限位。',parts:'无刷云台电机、磁编码器、控制板、打印结构件。',steps:'项目提供电路板和机械模型。打印外壳与支撑件，装入电机和传感器，完成线路连接后运行校准，再体验不同的反馈模式。',lesson:'给实验仪器做两种操作模式。粗调时每格一个大步长，细调时减小步长并改变阻尼。',question:'怎样只凭手感分辨当前所在的模式？'},
+ {art:13,title:'给常用操作做一块专用小键盘',author:'John Park · Adafruit',process:'智能硬件 · 热插拔装配',url:'https://learn.adafruit.com/minecraft-turbopad/macropad-assembly',
+ summary:'把一串键盘操作收进一颗按键。换手感时，拔下轴体就能换。',principle:'MacroPad 的热插拔插座让机械轴可以独立拆换。键位对应的动作由程序定义。',parts:'MacroPad RP2040 主板、定位板、机械轴、键帽和旋钮。',steps:'对齐定位板和轴体引脚，将开关压入插座，安装键帽和旋钮。确认各键能被识别后，再为应用编排快捷操作。',lesson:'给测试台做一排专用键，分别保存截图、标记样品、写入备注。先用临时标签试几天，再决定最终键帽图案。',question:'你在实验里最想省掉哪串重复操作？'},
+ {art:14,title:'从一张纸折出一台显微镜',author:'斯坦福大学 · Foldscope',process:'折纸工程 · 裁切与光学装配',url:'https://web.stanford.edu/~manup/docs/Cybulski_PLoSONE_2014.pdf',
+ summary:'把光源、样品和镜头分到三层纸上，用折叠完成定位，再用纸的弹性调焦。',principle:'纸片上的切口和折线组合成微型光学支架。平移纸层可以移动视野，轻微弯曲则能改变焦距。',parts:'裁切纸片、微型透镜、样品载片和照明组件。',steps:'分别裁出照明层、载样层和光学层，沿预设折线成形，再将三层依次穿插组合，让光源、样品和透镜对准。',lesson:'把不同功能层用三种颜色标记，同时展示展开图和组装好的样机，让参观者能看懂每道折线的作用。',question:'哪些定位结构可以直接从纸片上切出来，省去单独的紧固件？'},
+
+ {art:3,title:'会流动的数字，磁流体时钟',author:'Zelf Koelman · Ferrolic',process:'磁场与显示',url:'https://www.designindaba.com/articles/creative-work/eccentric-ways-modern-designers-are-telling-time',summary:'如果时钟里的墨水能自己游动，一分钟会怎么翻过去？',principle:'Ferrolic 用电磁铁控制黑色磁流体，让液滴在透明窗口中聚散成报时数字。数字变化时，流体的运动也成了钟面的一部分。',lesson:'把翻页的瞬间拍成慢动作。找出液滴什么时候像笔画、什么时候像墨迹，再设计一套留白更宽的数字字形。',question:'如果只保留一个发光的刻度，你会怎样让液滴表示分钟？'},
+ {art:4,title:'不接电线，点亮一座口袋小镇',author:'Adafruit · Wireless LED Kit',process:'无线供电',url:'https://www.adafruit.com/product/5140',summary:'房子从模型底座上拿起来就熄灯，放回去又亮了。',principle:'原作套件用感应耦合传递能量。每颗小灯都连着自己的接收线圈，不需要从底座引出独立电线。',lesson:'小镇是基于套件的创作设想。把灯分别放进车站、路灯和纸屋，在同一底座上交换位置。用相同曝光记录亮度，给模型画一张发光地图。',question:'旋转屋子、抬高地基或换个位置，哪种变化最明显？'},
+ {art:5,title:'隔空弹琴，手指就是旋钮',author:'Moog · Theremini',process:'电场与声音',url:'https://api.moogmusic.com/sites/default/files/2023-05/Theremini_Manual_1.1.X_D_Web_050423.pdf',summary:'两只手不碰琴，分别控制音高和音量。',principle:'特雷门琴利用手与天线之间的电容变化感知动作。Theremini 的两支天线各管一个维度，一只手可以维持音高，另一只手改变音量。',lesson:'在桌面旁布置一列可移动的音阶标记。先听，再看手停在哪里，比较不同演奏者是否需要重新标定。',question:'如何让第一次接触它的人在一分钟内奏出三个音？'},
+ {art:6,title:'让小球悬在空中当鼠标',author:'MIT Media Lab · ZeroN',process:'磁悬浮交互',url:'https://www.media.mit.edu/publications/zeron-mid-air-tangible-interaction-enabled-by-computer-controlled-magnetic-levitation/',summary:'把屏幕里的三维坐标变成一颗能在空中移动的球。',principle:'ZeroN 通过计算机控制的磁悬浮装置改变永磁体的空间位置，让看不见的计算结果有了实体。',lesson:'给悬浮球配一块显示轨迹的桌面，分别用俯视和侧视拍摄一段运动，让观众比较平面投影与真实高度。',question:'你想用它演示行星轨道、空间曲线，还是一段舞蹈？'},
+ {art:7,title:'指尖上的 NFC 小灯',author:'Adafruit · NFC Nail Stickers',process:'近场感应',url:'https://www.adafruit.com/product/3781',summary:'一枚小到能贴在指甲上的线圈，让看不见的场变成闪光。',principle:'贴片靠附近读写器的射频场点亮 LED。它只显示有能量耦合过来，不传回身份数据，也不能代替标签或场强计。',lesson:'把贴片夹在透明书签里，做一张可转动的观察卡。固定读写器，比较不同角度下的亮灭范围。',question:'把线圈图案做成萤火虫的翅膀，会是什么效果？'},
+ {art:8,title:'会自己折起来的软材料',author:'MIT · Programmable Soft Materials',process:'磁响应材料',url:'https://tlo.mit.edu/industry-entrepreneurs/available-technologies/printing-ferromagnetic-domains-programmable-soft',summary:'同一张柔软的薄片，可以在磁场里变出完全不同的轮廓。',principle:'研究团队在弹性材料中引入铁磁颗粒，再通过打印安排磁响应区域，让外部磁场触发预先设计的变形。',lesson:'做一套展示卡，把初始平面图、目标形状和实际侧影并列。用同一比例的方格纸比较变形幅度和回弹情况。',question:'一盏会开合的灯罩，能否用一整张材料实现？'},
+ {title:'Glass I · 光的层纹',author:'MIT Media Lab / Neri Oxman 团队',url:'https://www.oxman.com/projects/glass-i',summary:'透明玻璃能把逐层成形的纹路投到桌面上。观察这组玻璃柱时，值得同时看实物轮廓与投影。',process:'玻璃增材制造',lesson:'做透光外壳时，可给同一件作品拍一组侧光与逆光照片，记录表面纹理对光影的影响。',art:0},
+ {title:'Choir · 木偶合唱团',author:'teenage engineering',url:'https://teenage.engineering/products/choir',summary:'八个木偶各有声部。轻敲可以让它们开始歌唱，倾斜身体可以调节音量。',process:'木质外壳与交互电子集成',lesson:'把控制动作融入物体形态。做交互原型时，可以先观察第一次接触它的人会自然做出哪些动作。',art:1},
+ {title:'Silk Pavilion I · 丝之穹顶',author:'MIT Media Lab / Neri Oxman 团队',url:'https://www.oxman.com/projects/silk-pavilion-i',summary:'机器人铺设的支撑网络与蚕丝共同形成一座穹顶。由远及近看，几何分区和纤维密度呈现出两种尺度。',process:'数字编织与纤维结构',lesson:'展示轻质结构时，可以把整体受光效果和局部纤维连接方式放在一起。',art:2}
+]
+const posts=()=>[...db.posts,...studies]
+function cover(p){
+ if(p.art>=9)return '<div class="art em build" style="--cx:'+((p.art-9)%2)+';--cy:'+Math.floor((p.art-9)/2)+'"></div>'
+ if(p.url&&p.art>=3)return '<div class="art em em'+p.art+'" style="--cx:'+((p.art-3)%2)+';--cy:'+Math.floor((p.art-3)/2)+'"></div>'
+ if(p.url)return '<div class="art art'+p.art+'"></div>'
+ if(p.cover)return '<img class="art" src="'+esc(p.cover)+'" alt="作品封面">'
+ return '<div class="art placeholder">XD FAB　 /　 制作笔记</div>'
+}
+let tab='制造精选'
+function feed(n=Infinity){
+ const full=n===Infinity
+ const entries=posts().map((p,i)=>({p,i})).filter(({p})=>(!full?p.art>=9:tab==='全部'||(tab==='制造精选'&&p.art>=9)||(tab==='电磁灵感'&&p.art>=3&&p.art<9)||(tab==='成员作品'&&!p.url)||(tab==='跨界设计'&&p.art<3)))
+ return '<div class="feed">'+(entries.slice(0,n).map(({p,i})=>`<button class="card" onclick="story(${i})">${cover(p)}<div><small>${p.url?'外部灵感':'成员创作'}　/　${esc(p.process)}</small><h3>${esc(p.title)}</h3><p class="teaser">${esc(p.summary)}</p><div class="bar"><small>${esc(p.author)}</small><span>♡ ${p.likes?.length||0}　◯ ${p.comments?.length||0}</span></div></div></button>`).join('')||'<p>还没有成员作品，欢迎分享第一篇制作笔记。</p>')+'</div>'
+}
+function community(){
+ return section('造物社区','<p class="muted">从材料、工序到装配，看看一件作品是怎样做出来的。外部作品配图为 AI 示意，实物请查看原作。</p><div class="row tabs">'+['制造精选','电磁灵感','成员作品','跨界设计','全部'].map(t=>btn(t,"tab='"+t+"';render()",tab===t?'active':'')).join('')+'</div>'+feed(),pri('＋ 分享作品','publish()'))
+}
+function story(i){
+ const p=posts()[i]
+ const block=(name,value)=>value?'<h3>'+name+'</h3><p class="pre">'+esc(value)+'</p>':''
+ modal(esc(p.title),cover(p)+'<p>'+esc(p.author)+'　'+(p.url?'<a target="_blank" rel="noopener noreferrer" class="blue" href="'+p.url+'">查看原作 ↗</a> · AI 示意图':'')+'</p><p>'+esc(p.summary)+'</p>'+tag(p.process)+' '+tag(p.level||'')+' '+tag(p.duration||'')+' '+tag(p.budget||'')+'<hr>'+
+ block('工作原理',p.principle)+block('材料与工具',p.parts)+block('制作过程',p.steps)+block('实测结果',p.result)+block(p.url?'可以试试的改造':'制作经验与踩坑',p.lesson)+block('留给大家的问题',p.question)+
+ (p.link?'<a class="blue" rel="noopener noreferrer" target="_blank" href="'+esc(p.link)+'">资料与设计文件 ↗</a><hr>':'')+
+ btn((p.likes?.includes(db.user)?'♥ 已赞':'♡ 点赞')+' '+(p.likes?.length||0),'like('+i+')')+'<hr>'+form('comment','<input hidden name="i" value="'+i+'">'+field('讨论','msg','',null,'required maxlength="500"'),'发表评论')+(p.comments||[]).map(m=>'<div class="list">'+esc(m.author)+' · '+esc(m.msg)+'</div>').join(''))
+ dlg.scrollTop=0
+}
+function interact(i,fn){
+ const p=posts()[i]
+ if(p.url){p.likes??=[];p.comments??=[]}
+ fn(p)
+ if(p.url)db.reactions[p.art]={likes:p.likes,comments:p.comments}
+ save();render();story(i)
+}
+function like(i){interact(i,p=>{p.likes=p.likes.includes(db.user)?p.likes.filter(v=>v!==db.user):[...p.likes,db.user]})}
+function comment({i,msg}){if(msg.trim())interact(+i,p=>p.comments.unshift({author:db.user,msg}))}
+function publish(){
+ const input=(name,key,hint,kind=null,required='')=>field(name,key,'',kind,required+' placeholder="'+hint+'"')
+ modal('分享作品',form('publishLocal',
+ '<p class="muted">先填三项基本信息就能发布。展开制作笔记可以补充实验细节。</p>'+
+ input('作品名 *','title','例如，无线发光的小火车',null,'required maxlength="50"')+
+ input('一句话介绍 *','summary','它能做什么？最有意思的瞬间是什么？','area','required maxlength="250"')+
+ input('主要工艺 *','process','如 PCB 制板、3D 打印、手工焊接',null,'required maxlength="80"')+
+ '<label>作品封面（PNG / JPEG，500 KB 以内）<input id="cover" type="file" accept="image/jpeg,image/png"></label>'+
+ '<details class="notebook"><summary>＋ 制作笔记 · 原理、用料、步骤和测试</summary>'+
+ field('难度','level','',['','入门','进阶','有挑战'])+
+ '<div class="two">'+input('制作时间','duration','如 2 个周末')+input('花费','budget','如 约 100 元')+'</div>'+
+ input('工作原理','principle','什么现象让它动起来、亮起来或发出声音？','area')+
+ input('材料与工具','parts','可逐行写元件型号、数量、工具与替代品','area')+
+ input('制作步骤','steps','按实际顺序记录，如画板、打样、焊接、装壳','area')+
+ input('测试结果','result','测量条件、数据、与预期的差别','area')+
+ input('踩坑和改进','lesson','哪里返工了？下次准备怎么改？','area')+
+ input('想请教大家的问题','question','比如，怎样让灯在转弯时也能保持亮度？')+
+ input('公开资料链接','link','https://…',null,'type="url" pattern="https://.+"')+'</details>'+
+ '<label><input type="checkbox" required> 我有权分享，内容不含保密资料</label>','发布到本机社区'))
+ dlg.classList.add('wide');dlg.scrollTop=0
+}
+async function publishLocal(d){
+ const f=$('#cover').files[0]
+ if(f){
+ if(f.size>500000||!['image/png','image/jpeg'].includes(f.type))return toast('请选择 500 KB 内的 PNG 或 JPEG')
+ d.cover=await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(f)})
+ }
+ db.posts.unshift({...d,author:db.user,likes:[],comments:[]})
+ if(JSON.stringify(db).length>1950000){db.posts.shift();return toast('本机空间不足，请减少图片大小')}
+ tab='成员作品';save();render()
+}
+</script><script>// Local preview and order storage are separate.
+const MB=1048576, utf=new TextDecoder(),fail=m=>{throw Error(m)}
+const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength)
+function archive(b,budget){
+ const d=view(b),u=i=>d.getUint32(i,true),s=i=>d.getUint16(i,true)
+ let end=b.length-22
+ while(end>=Math.max(0,b.length-65557)&&u(end)!==0x06054b50)end--
+ if(end<0||u(end)!==0x06054b50)fail('ZIP 目录损坏')
+ const n=s(end+10)
+ if(n>500)fail('压缩包条目过多')
+ let i=u(end+16),items=[]
+ for(let j=0;j<n;j++){
+  if(u(i)!==0x02014b50)fail('不支持的 ZIP 目录')
+  const flags=s(i+8),method=s(i+10),size=u(i+24),packed=u(i+20),loc=u(i+42)
+  const raw=b.slice(i+46,i+46+s(i+28))
+  let name
+  try{name=new TextDecoder('utf-8',{fatal:true}).decode(raw)}catch{name=new TextDecoder('gb18030').decode(raw)}
+  i+=46+s(i+28)+s(i+30)+s(i+32)
+  if(name.endsWith('/')||name.startsWith('__MACOSX/'))continue
+  items.push({name,async read(){
+   if(flags&1)fail('请先取消加密')
+   if(size>24*MB||size>budget.left)fail('超过解压限额')
+   if(u(loc)!==0x04034b50)fail('压缩数据损坏')
+   const start=loc+30+s(loc+26)+s(loc+28)
+   const bytes=b.subarray(start,start+packed)
+   if(method===0&&bytes.length===size){budget.left-=size;return bytes}
+   if(method!==8)fail('仅支持 ZIP 存储或 Deflate')
+   const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+   const result=new Uint8Array(size)
+   let pos=0
+   while(true){
+    const {done,value}=await reader.read()
+    if(done)break
+    if(pos+value.length>size){await reader.cancel();fail('解压大小异常')}
+    result.set(value,pos);pos+=value.length;budget.left-=value.length
+   }
+   if(pos!==size)fail('不完整的压缩数据')
+   return result
+  }})
+ }
+ return items
+}
+async function word(b,budget){
+ const parts=archive(b,budget).filter(x=>/^word\/(document|header\d+|footer\d+|footnotes)\.xml$/.test(x.name))
+ let result=''
+ for(const item of parts){
+  const xml=utf.decode(await item.read())
+  if(/<!DOCTYPE/i.test(xml)||xml.length>8000000)fail('请拆分或另存 Word')
+  const root=new DOMParser().parseFromString(xml,'application/xml')
+  for(const p of root.getElementsByTagNameNS('*','p')){
+   result+=Array.from(p.getElementsByTagNameNS('*','t'),t=>t.textContent).join('')+'\n'
+   if(result.length>25000)break
+  }
+ }
+ return result
+}
+// Word 97–2003 compound documents, normal FAT and mini FAT, piece table.
+function binaryWord(b){
+ const d=view(b),u=(i,v=d)=>v.getUint32(i,true),s=(i,v=d)=>v.getUint16(i,true)
+ if(u(0)!==0xe011cfd0||![9,12].includes(s(30)))fail('请将此 DOC 另存为 DOCX')
+ const size=2**s(30),sector=i=>b.subarray((i+1)*size,(i+2)*size)
+ let ids=Array.from({length:109},(_,i)=>u(76+4*i)),idx=u(68)
+ for(let j=0;j<Math.min(u(72),16);j++){
+  const z=view(sector(idx))
+  for(let k=0;k<size-4;k+=4)ids.push(u(k,z))
+  idx=u(size-4,z)
+ }
+ const fat=i=>u(i*4%size,view(sector(ids[Math.floor(i*4/size)])))
+ function chain(i,n=MB,mini=false){
+  if(n>24*MB)fail('DOC 过大')
+  const out=new Uint8Array(n),seen=new Set()
+  let at=0
+  while(i<0xfffffffa&&at<n&&!seen.has(i)){
+   seen.add(i)
+   const part=mini?pool.subarray(i*64,i*64+64):sector(i)
+   if(!part.length)fail('DOC 链损坏')
+   out.set(part.subarray(0,n-at),at);at+=part.length
+   i=mini?u(i*4,mfat):fat(i)
+  }
+  return out.subarray(0,at)
+ }
+ const dir=chain(u(48)),entries=new Map(),wide=new TextDecoder('utf-16le')
+ for(let k=0;k+128<=dir.length;k+=128){
+  const z=view(dir.subarray(k,k+128))
+  if(s(64,z)>2)entries.set(wide.decode(dir.slice(k,k+s(64,z)-2)),[u(116,z),u(120,z)])
+ }
+ const pool=chain(...entries.get('Root Entry')),mfat=view(chain(u(60),u(64)*size))
+ const get=name=>{const [id,len]=entries.get(name);return chain(id,len,len<4096)}
+ const doc=get('WordDocument'),w=view(doc)
+ if(s(10,w)&256)fail('请先取消 Word 加密')
+ const table=get(s(10,w)&512?'1Table':'0Table'),t=view(table)
+ let k=u(418,w)
+ while(table[k]===1)k+=3+s(k+1,t)
+ if(table[k]!==2)fail('请另存为 DOCX')
+ const count=(u(k+1,t)-4)/12
+ if(!Number.isInteger(count)||count>50000)fail('DOC 索引异常')
+ k+=5
+ let result=''
+ for(let i=0;i<count&&result.length<25000;i++){
+  const len=u(k+4*i+4,t)-u(k+4*i,t),fc=u(k+4*(count+1)+8*i+2,t)
+  const compressed=fc&0x40000000,start=(fc&0x3fffffff)/(compressed?2:1)
+  if(len<0||start+len*(compressed?1:2)>doc.length)fail('DOC 文本损坏')
+  result+=(compressed?new TextDecoder('windows-1252'):wide).decode(doc.subarray(start,start+len*(compressed?1:2)))
+ }
+ return result.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,' ')
+}
+let pdfLib
+async function pdfText(b){
+ if(typeof pdfCode==='undefined')await new Promise((ok,fail)=>{
+  const script=document.createElement('script')
+  script.src='pdf-bundle.js';script.onload=ok;script.onerror=()=>fail(Error('无法加载 PDF 组件'))
+  document.head.appendChild(script)
+ })
+ 
+ if(!pdfLib)pdfLib=(async()=>{
+  const url=src=>URL.createObjectURL(new Blob([Uint8Array.from(atob(src),c=>c.charCodeAt(0))],{type:'text/javascript'}))
+  const lib=await import(url(pdfCode))
+  lib.GlobalWorkerOptions.workerSrc=url(pdfWorker)
+  return lib
+ })()
+ const task=(await pdfLib).getDocument({data:b.slice(),isEvalSupported:false,useWasm:false,disableFontFace:true})
+ task.onPassword=()=>task.destroy()
+ try{
+  const doc=await task.promise
+  let result=''
+  for(let i=1;i<=Math.min(40,doc.numPages)&&result.length<24000;i++){
+   const page=await doc.getPage(i)
+   const txt=(await page.getTextContent()).items.map(x=>x.str+(x.hasEOL?'\n':' ')).join('').trim()
+   if(txt)result+='第'+i+'页 '+txt+'\n'
+   page.cleanup()
+  }
+  return result
+ }finally{await task.destroy()}
+}
+function geometry(b,isSTL){
+ const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x)
+ let count=0,desc=''
+ function point(...p){
+  for(let j=0;j<3;j++){if(!Number.isFinite(p[j]))fail('坐标无效');min[j]=Math.min(p[j],min[j]);max[j]=Math.max(p[j],max[j])}
+  count++
+ }
+ const d=view(b),n=b.length>=84?d.getUint32(80,true):0
+ if(isSTL&&n&&84+50*n===b.length){
+  for(let i=96;i<b.length;i+=50)for(let k=i;k<i+36;k+=12)point(...[k,k+4,k+8].map(x=>d.getFloat32(x,true)))
+ }else{
+  const str=utf.decode(b)
+  if(!isSTL){
+   if(!/ISO-10303-21/i.test(str))fail('请使用 STEP Part 21 文本格式')
+   const products=[...new Set(Array.from(str.matchAll(/=\s*PRODUCT\s*\(\s*'([^']{1,100})'/gi),m=>m[1]))].slice(0,20)
+   desc='产品标识 '+products.join('、')+'；单位声明 '+(str.match(/SI_UNIT\s*\([^)]*\.METRE\.\s*\)/i)?.[0]||'待核实')+'；实体 '+(str.match(/\bMANIFOLD_SOLID_BREP\s*\(/gi)||[]).length+'；曲面 ADVANCED_FACE '+(str.match(/ADVANCED_FACE\s*\(/gi)||[]).length+'；圆柱面 '+(str.match(/CYLINDRICAL_SURFACE\s*\(/gi)||[]).length+'。'
+  }
+  const pattern=isSTL?/vertex\s+([+.\deE-]+)\s+([+.\deE-]+)\s+([+.\deE-]+)/gi:/CARTESIAN_POINT\s*\(\s*'[^']*'\s*,\s*\(\s*([+.\deE-]+)\s*,\s*([+.\deE-]+)\s*,\s*([+.\deE-]+)\s*\)/gi
+  for(const m of str.matchAll(pattern))point(+m[1],+m[2],+m[3])
+ }
+ if(!count||isSTL&&count%3)fail('没有识别到完整三维点数据')
+ const dims=max.map((x,i)=>+(x-min[i]).toFixed(5)).join(' × ')
+ return isSTL?'STL 三角面 '+count/3+'；XYZ 轴对齐包围盒 '+dims+'（原坐标单位，STL 未指定单位，请确认）。':desc+'三维定义点 '+count+'；定义点跨度 '+dims+'（可能包含参考点、不同坐标系和曲线控制点，不能当作零件尺寸，未解析装配变换或拓扑）。'
+}
+async function parseFiles(selected){
+ const budget={left:48*MB},results=[]
+ if(selected.length>10||selected.reduce((n,f)=>n+f.size,0)>24*MB)fail('每批最多 10 个文件，合计不超过 24 MB')
+ async function parse(name,read,inside=false){
+  const ext=name.split('.').pop().toLowerCase()
+  try{
+   if(ext==='zip'&&inside)fail('不展开嵌套 ZIP')
+   if(!'zip doc docx pdf stp step stl txt csv md'.split(' ').includes(ext))fail('暂不支持此格式')
+   const b=await read()
+   if(ext==='zip'){
+    const items=archive(b,budget)
+    if(items.length>20||!items.length)fail('每个 ZIP 需包含 1 至 20 项')
+    for(const item of items)await parse(name+'/'+item.name,item.read,true)
+    return
+   }
+   const content=(ext==='docx'?await word(b,budget):ext==='doc'?binaryWord(b):ext==='pdf'?await pdfText(b):['step','stp','stl'].includes(ext)?geometry(b,ext==='stl'):utf.decode(b)).trim()
+   if(!content)fail('未读到文字，扫描件请先 OCR')
+   results.push({name,content:content.slice(0,24000),cut:content.length>24000})
+  }catch(e){results.push({name,error:e.message.slice(0,120)||'解析失败'})}
+ }
+ for(const f of selected)await parse(f.name,async()=>new Uint8Array(await f.arrayBuffer()))
+ return results
+}
+let originals=[]
+let extracts=[],parsing=false
+function clearAttachments(){sourceFiles=[];scene=null;viewNote="";originals=[];files=[];extracts=[];if($('#upload'))$('#upload').value='';if($('#files'))$('#files').innerHTML=''}
+function previewAttachments(){
+ modal('附件内容预览', '<p class="muted">勾选仅影响本地分析，整批原件随工单留档。PDF 最多前 40 页，仅提取文字层。</p>'+extracts.map((item,i)=>'<div class="list">'+(item.error?esc(item.name)+' · '+esc(item.error):'<label><input type="checkbox" '+(item.use?'checked':'')+' onchange="extracts['+i+'].use=this.checked"> '+esc(item.name)+(item.cut?' · 已截取':'')+'</label><textarea oninput="extracts['+i+'].content=this.value">'+esc(item.content)+'</textarea>')+'</div>').join('')+pri('完成预览','syncFiles();dlg.close()'))
+ dlg.onclose=()=>{syncFiles();dlg.onclose=null}
+}
+function syncFiles(){
+ files=extracts.filter(x=>x.use&&x.content.trim()).map(x=>x.name)
+ if($('#files'))$('#files').innerHTML=extracts.length?btn('附件 '+files.length+' / '+extracts.length+' · 预览','previewAttachments()')+btn('移除','clearAttachments()'):''
+ showPending()
+}
+async function attach(el){
+ if(waiting||parsing||filing)return
+ let list=Array.from(el.files)
+ if(!list.length)return
+ if(sourceFiles.length){el.value='';return toast('请先发送、仅留档或移除本批文件，再添加下一批')}
+ if(list.reduce((n,f)=>n+f.size,0)>100*MB)return toast('每批最多 100 MiB，请分批添加')
+ clearAttachments()
+ sourceFiles=list
+ const localOnly=msg=>{
+  files=sourceFiles.map(x=>x.name)
+  $('#files').innerHTML='<p>'+esc(msg)+'</p>'+btn('移除','clearAttachments()')
+  showPending()
+ }
+ const cad=list.filter(isCAD)
+ if(cad.length===1&&cad[0].size<=24*MB&&cad[0].size){
+  const docs=cloud?list.filter(canReadFile):[]
+  if(docs.length<10&&docs.every(f=>f.size)&&docs.reduce((n,f)=>n+f.size,0)<24*MB)return openModel([...cad,...docs],el)
+ }
+ if(cloud){
+  list=list.filter(canReadFile)
+  if(!list.length||list.length>10||list.reduce((n,f)=>n+f.size,0)>24*MB||list.some(f=>!f.size)){
+   localOnly('本批仅留档，可同时发送文字。AI 每轮可分析一个模型，或最多 10 份合计 24 MiB 的文档和图片。')
+   return
+  }
+  originals=list;files=list.map(x=>x.name)
+  $('#files').innerHTML=files.map(esc).join(' · ')+btn('移除','clearAttachments()')+'<p>点击发送只将上方列出的原件上传到 DeepSeek。仅限允许外发的资料，本轮结束后请求删除。文档按每份 1.5 元上限计入本地预算，实际费用见官方账单。</p>'
+  showPending()
+  if(attachmentIssue())await checkAttachments()
+  return
+ }
+ parsing=true;$('#files').textContent='正在本机解析…'
+ try{
+  const items=await parseFiles(list)
+  if(el!==$('#upload'))return
+  let left=24000
+  for(const x of items)if(x.content){
+   x.use=left>0
+   if(x.use&&x.content.length>left){x.cut=true;x.content=x.content.slice(0,left)}
+   if(x.use)left-=x.content.length
+  }
+  extracts=items;syncFiles();previewAttachments()
+ }catch(e){localOnly(e.message+" · 可直接留档")}finally{parsing=false}
+}
+</script><script>// Originals live in IndexedDB. Only metadata is kept in the order JSON.
+let sourceFiles=[],filing=false
+const canReadFile=f=>/\.(pdf|docx?|pptx?|jpe?g|png|gif|webp|txt|csv|md|json|xlsx?)$/i.test(f.name)
+const isCAD=f=>/\.(step|stp|stl)$/i.test(f.name)
+const fileSize=n=>n<1024?n+' B':n<MB?Math.ceil(n/1024)+' KB':(n/MB).toFixed(2)+' MB'
+function vault(mode,action){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('xdfab-originals',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('files')
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{
+   const conn=req.result
+   try{
+    const tx=conn.transaction('files',mode)
+    tx.onabort=()=>reject(tx.error)
+    const result=action(tx.objectStore('files'))
+    tx.oncomplete=()=>resolve(result?.result)
+   }catch(e){reject(e)}finally{conn.close()}
+  }
+ })
+}
+async function storeMaterials(batch,remote=[],model=null){
+ if(!batch.length)return []
+ const items=batch.map(f=>({id:crypto.randomUUID(),name:f.name,size:f.size,time:now(),use:remote.includes(f)?'原件已交 AI':model===f&&remote.length?'仅视图交 AI':'仅工单留档'}))
+ try{
+  const blobs=await Promise.all(batch.map(async f=>new Blob([await f.arrayBuffer()])))
+  await vault('readwrite',store=>{items.forEach((x,i)=>store.add(blobs[i],x.id))})
+ }catch{throw Error('原件未保存，请检查浏览器存储空间或文件是否可读，然后重试。')}
+ return items
+}
+async function materialBlob(item){
+ const b=await vault('readonly',store=>store.get(item.id))
+ if(!b||b.size!==item.size)throw Error('本浏览器找不到完整原件，请需求方重新补交。')
+ return b
+}
+function downloadBlob(blob,name){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(blob);a.download=name;a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+}
+function materialPanel(record,draft=false){
+ const items=record.materials||[]
+ const add=draft||page==='task'&&record.owner===db.user
+ return '<div class="materials"><div class="bar"><b>工单资料 · '+items.length+' 份</b><div class="row">'+
+ (items.length?btn('打包下载','bundleMaterials()','blue'):'')+
+ (add?'<label class="blue" style="cursor:pointer">＋ 补交原件<input hidden multiple type="file" id="extraFiles" onchange="supplement(this)"></label>':'')+
+ '</div></div><small>'+(add?'补交文件只供人工审核，不发送给 AI。':'')+'原件保存在当前浏览器，清理站点数据会丢失。跨设备请打包交接。</small>'+
+ (items.map((f,i)=>'<div class="list"><strong>'+esc(f.name)+'</strong><br><small>'+fileSize(f.size)+' · '+esc(f.time)+' · '+esc(f.use)+'</small><div class="row">'+
+ (/\.(png|gif|jpe?g|webp|pdf|txt|md|csv|json|stp|step|stl)$/i.test(f.name)?btn('预览','readMaterial('+i+',true)','blue'):'')+btn('下载原件','readMaterial('+i+')','blue')+(draft?btn('移除','removeMaterial('+i+')','blue'):'')+'</div></div>').join('')||'<p class="muted">暂无原件。旧记录中的文件名不能还原文件。</p>')+'</div>'
+}
+const materialRecord=()=>page==='chat'?current():task()
+function refreshMaterials(record){
+ const area=$('.materials')
+ if(area&&record===materialRecord())area.outerHTML=materialPanel(record,page==='chat')
+}
+async function removeMaterial(i){
+ if(waiting||filing)return toast('请等待当前操作完成')
+ const c=current()
+ if(!c||c.task)return
+ const [item]=c.materials.splice(i,1)
+ save();refreshMaterials(c)
+ await vault('readwrite',s=>{s.delete(item.id)})
+}
+async function supplement(el){
+ const r=materialRecord(),batch=[...el.files]
+ el.value=''
+ if(!r||!batch.length||waiting||filing)return toast('请在当前操作完成后再添加')
+ if(batch.reduce((n,f)=>n+f.size,0)>100*MB)return toast('每次补交最多 100 MiB，请分批添加')
+ filing=true
+ try{
+  const items=await storeMaterials(batch)
+  r.materials=[...r.materials||[],...items]
+  if(r.rows){
+   const msg='需求方补交 '+items.length+' 份原件 · '+items.map(x=>x.name).join('、')
+   r.history.unshift(now()+' · '+msg)
+   notify('XD-'+r.id+' · '+msg)
+  }
+  save();refreshMaterials(r);toast('原件已留档，未发送给 AI')
+ }catch(e){toast(e.message)}finally{filing=false}
+}
+async function readMaterial(i,preview=false){
+ const f=materialRecord().materials[i]
+ try{
+  const b=await materialBlob(f)
+  if(!preview)return downloadBlob(b,f.name)
+  if(isCAD(f)){
+   const file=new File([b],f.name),mesh=await meshFromFile(file)
+   const saved=scene
+   scene={file,mesh,cam:camera3D(0),docs:[],shots:[],readonly:true}
+   scene.shots=views3D.map(([name],j)=>capture3D(camera3D(j),name))
+   modelPanel()
+   dlg.addEventListener('close',()=>{if(scene?.readonly)scene=saved},{once:true})
+   return
+  }
+  if(/\.(txt|md|csv|json)$/i.test(f.name))return modal(esc(f.name),'<pre class="pre">'+esc(await b.slice(0,100000).text())+'</pre>'+(b.size>100000?'仅显示前 100 KB':''))
+  const pdf=/\.pdf$/i.test(f.name)
+  const url=URL.createObjectURL(b.slice(0,b.size,pdf?'application/pdf':'image/'+f.name.split('.').pop().toLowerCase()))
+  modal(esc(f.name),pdf?'<iframe title="PDF" style="width:100%;height:67vh" src="'+url+'"></iframe>':'<img style="max-width:100%;max-height:70vh" src="'+url+'">')
+  dlg.classList.add('wide')
+  dlg.addEventListener('close',()=>URL.revokeObjectURL(url),{once:true})
+ }catch(e){toast(e.message+' 可尝试下载原件查看。')}
+}
+function showPending(){
+ const el=$('#files')
+ if(!el||!sourceFiles.length)return
+ const summary=sourceFiles.map(f=>esc(f.name)+'（'+(originals.includes(f)?'原件发 AI':f===scene?.file&&originals.length?'仅视图发 AI':'仅留档')+'）')
+ el.insertAdjacentHTML('beforeend','<div class="pending">送审留档 · '+summary.join('、')+'<br><small>全部原件随工单交给管理员，仅限可共享材料。</small> '+btn('仅留档，不发 AI','fileOnly()','blue')+'</div>')
+}
+async function fileOnly(){
+ if(filing||waiting||parsing||!sourceFiles.length)return
+ filing=true
+ const el=$('#upload'),owner=db.user,batch=sourceFiles
+ try{
+  const items=await storeMaterials(batch)
+  if(owner!==db.user||el!==$('#upload')||batch!==sourceFiles)return
+  const c=page==='chat'&&!current()?.task?current():newChat()
+  c.materials=[...c.materials||[],...items]
+  if(page!=='chat'||!$('.materials')){
+   c.draft.info=$('#prompt').value
+   c.draft.title=c.draft.info.trim().slice(0,40)||items[0].name.slice(0,40)
+   save();go('chat')
+  }else{save();clearAttachments();refreshMaterials(c)}
+  toast('原件已留档，未发送给 AI')
+ }catch(e){toast(e.message)}finally{filing=false}
+}
+// STORE (uncompressed ZIP). Numbered entries preserve repeated filenames.
+async function bundleMaterials(){
+ const r=materialRecord(),items=r.materials.slice()
+ if(items.length>65000||items.reduce((n,x)=>n+x.size,0)>512*MB)return toast('文件较多，请逐份下载')
+ const parts=[],directory=[],enc=new TextEncoder()
+ const crcTable=Uint32Array.from({length:256},(_,v)=>{for(let j=0;j<8;j++)v=(v>>>1)^((v&1)?0xedb88320:0);return v})
+ let offset=0,dirSize=0
+ try{
+  const index=['仙电造物 / '+(r.title||r.draft?.title||'')+' / '+r.id+' / '+r.owner,r.info||r.draft?.info||'']
+  for(let i=0;i<=items.length;i++){
+   const f=items[i],name=f?(i+1)+'_'+f.name.replace(/[\\/:*?"<>|\x00-\x1f]/g,'_'):'工单资料清单.txt'
+   const blob=f?await materialBlob(f):new Blob(['\ufeff'+index.join('\r\n')])
+   if(f)index.push(name+' · '+f.size+' B · '+f.time+' · '+f.use)
+   let crc=-1
+   for(const v of new Uint8Array(await blob.arrayBuffer()))crc=crcTable[(crc^v)&255]^(crc>>>8)
+   const n=enc.encode(name),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46))
+   h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,2048,true);h.setUint16(12,33,true)
+   h.setUint32(14,~crc,true);h.setUint32(18,blob.size,true);h.setUint32(22,blob.size,true);h.setUint16(26,n.length,true)
+   c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);new Uint8Array(c.buffer).set(new Uint8Array(h.buffer,4),6);c.setUint32(42,offset,true)
+   parts.push(h,n,blob);directory.push(c,n);offset+=30+n.length+blob.size;dirSize+=46+n.length
+  }
+  const end=new DataView(new ArrayBuffer(22))
+  end.setUint32(0,0x06054b50,true);end.setUint16(8,items.length+1,true);end.setUint16(10,items.length+1,true);end.setUint32(12,dirSize,true);end.setUint32(16,offset,true)
+  downloadBlob(new Blob([...parts,...directory,end],{type:'application/zip'}),'XD-'+r.id+'.zip')
+ }catch(e){toast(e.message)}
+}
+</script><script>const workerSource="// Dedicated worker; OCCT source is prepended at build time. Never load a remote resource.\nself.onmessage=async({data:{buffer,step}})=>{\n try{\n  const bytes=new Uint8Array(buffer),limit=900000\n  let xyz,parts=1\n  if(step){\n   const engine=await occtimportjs({wasmBinary:Uint8Array.from(atob(occtBytes),x=>x.charCodeAt(0))})\n   const result=engine.ReadStepFile(bytes,{linearUnit:'millimeter',linearDeflectionType:'bounding_box_ratio',linearDeflection:0.0006,angularDeflection:0.4})\n   if(!result.success||!result.meshes.length)throw Error('STEP 未生成曲面，请检查是否为有效实体或曲面文件。')\n   const meshes=result.meshes\n   parts=meshes.length\n   const length=meshes.reduce((n,m)=>n+m.index.array.length*3,0)\n   if(length>limit*9)throw Error('三角面超过 90 万，请先简化模型。')\n   xyz=new Float32Array(length)\n   let k=0\n   for(const m of meshes){\n    const a=m.attributes.position.array\n    for(const i of m.index.array){\n     xyz[k++]=a[i*3];xyz[k++]=a[i*3+1];xyz[k++]=a[i*3+2]\n    }\n   }\n  }else{\n   const dv=new DataView(buffer),n=bytes.length>=84?dv.getUint32(80,true):0\n   if(n&&bytes.length===84+n*50){\n    xyz=new Float32Array(9*n)\n    for(let i=0;i<n;i++)for(let j=0;j<9;j++)xyz[i*9+j]=dv.getFloat32(96+i*50+j*4,true)\n   }else{\n    const a=[]\n    for(const m of new TextDecoder().decode(bytes).matchAll(/\\bvertex\\s+([+.\\deE-]+)\\s+([+.\\deE-]+)\\s+([+.\\deE-]+)/gi)){\n     a.push(+m[1],+m[2],+m[3])\n     if(a.length>limit*9)throw Error('三角面过多')\n    }\n    xyz=new Float32Array(a)\n   }\n  }\n  if(!xyz.length||xyz.length%9)throw Error('模型没有完整三角面')\n  const lo=[Infinity,Infinity,Infinity],hi=lo.map(x=>-x)\n  for(let i=0;i<xyz.length;i++){\n   const j=i%3,x=xyz[i]\n   if(!Number.isFinite(x))throw Error('坐标无效')\n   lo[j]=Math.min(lo[j],x);hi[j]=Math.max(hi[j],x)\n  }\n  const dims=hi.map((v,i)=>v-lo[i]),diam=Math.hypot(...dims)\n  if(!diam)throw Error('模型为空')\n  for(let i=0;i<xyz.length;i++)xyz[i]=(xyz[i]-(hi[i%3]+lo[i%3])/2)/diam\n  postMessage({xyz,dims,diam,step,parts},[xyz.buffer])\n }catch(e){postMessage({error:e.message||'无法读取模型'})}\n}\r\n";let occtSource;
+// Orthographic projection, per-pixel Z buffer, optional axis section and depth outlines.
+const views3D=[['等轴测',45,35.264],['正视',0,0],['右视',90,0],['俯视',0,90],['后视',180,0],['左视',-90,0],['仰视',0,-90]]
+let scene=null,viewNote=''
+function meshFromFile(file){
+ return new Promise(async(resolve,reject)=>{
+  let worker,url,timer
+  const finish=(mesh,err)=>{
+   clearTimeout(timer);worker?.terminate();if(url)URL.revokeObjectURL(url)
+   if(err)reject(Error(err));else resolve(mesh)
+  }
+  try{
+   const step=/\.ste?p$/i.test(file.name),buffer=await file.arrayBuffer()
+   if(step&&!occtSource){
+    const r=await fetch('occt.txt')
+    if(!r.ok)throw Error('三维组件加载失败，请刷新重试')
+    occtSource=await r.text()
+   }
+   url=URL.createObjectURL(new Blob([step?occtSource:'',workerSource],{type:'text/javascript'}))
+   worker=new Worker(url)
+   timer=setTimeout(()=>finish(null,'解析超过 90 秒，请拆分装配体'),90000)
+   worker.onerror=()=>finish(null,'解析失败，模型可能过大或浏览器不支持 WebAssembly')
+   worker.onmessage=e=>finish(e.data,e.data.error)
+   worker.postMessage({buffer,step},[buffer])
+  }catch(e){finish(null,e.message)}
+ })
+}
+function renderMesh(mesh,cam,W,H,caption=''){
+ const {xyz,dims,diam}=mesh
+ const az=cam.a*Math.PI/180,el=cam.e*Math.PI/180
+ const ca=Math.cos(az),sa=Math.sin(az),ce=Math.cos(el),se=Math.sin(el)
+ const scale=.93*cam.zoom*Math.min(W,H)
+ const axis=cam.axis,cut=axis<0?0:(cam.slice/100-.5)*dims[axis]/diam
+ const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H
+ const ctx=canvas.getContext('2d'),pixels=ctx.createImageData(W,H),rgba=pixels.data
+ const depth=new Float32Array(W*H).fill(-2),shade=new Uint8Array(W*H)
+ const x=[],y=[],z=[],v=[]
+ let visible=false
+ for(let i=0;i<xyz.length;i+=9){
+  for(let j=0;j<3;j++){
+   const k=i+j*3,X=xyz[k],Y=xyz[k+1],Z=xyz[k+2],back=sa*X-ca*Y
+   x[j]=W*(.5+cam.x)+scale*(ca*X+sa*Y)
+   y[j]=H*(.5+cam.y)+scale*(se*back-ce*Z)
+   z[j]=ce*back+se*Z
+   v[j]=axis<0?0:xyz[k+axis]
+  }
+  if(v[0]>cut&&v[1]>cut&&v[2]>cut)continue
+  const ux=x[1]-x[0],uy=y[1]-y[0],uz=(z[1]-z[0])*scale
+  const vx=x[2]-x[0],vy=y[2]-y[0],vz=(z[2]-z[0])*scale
+  const det=ux*vy-uy*vx
+  if(Math.abs(det)<1e-8)continue
+  const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz
+  const light=Math.sign(det)*(.42*nx+.6*ny+.67*det)/Math.hypot(nx,ny,det)
+  const lum=Math.min(239,Math.max(65,139+95*light))
+  const l=Math.max(0,Math.ceil(Math.min(...x))),r=Math.min(W-1,Math.floor(Math.max(...x)))
+  const t=Math.max(0,Math.ceil(Math.min(...y))),b=Math.min(H-1,Math.floor(Math.max(...y)))
+  for(let py=t;py<=b;py++)for(let px=l;px<=r;px++){
+   const a=((px-x[0])*vy-(py-y[0])*vx)/det
+   const h=((py-y[0])*ux-(px-x[0])*uy)/det
+   if(a< -1e-7||h< -1e-7||a+h>1.0000001)continue
+   if(axis>=0&&v[0]+a*(v[1]-v[0])+h*(v[2]-v[0])>cut)continue
+   const D=z[0]+(a*uz+h*vz)/scale,p=py*W+px
+   if(D>depth[p]){depth[p]=D;shade[p]=lum;visible=true}
+  }
+ }
+ for(let p=0;p<depth.length;p++){
+  const k=p*4,s=shade[p],edge=s&&(Math.abs(depth[p]-depth[p-1])>.012||Math.abs(depth[p]-depth[p-W])>.012||Math.abs(s-shade[p-1])>45||Math.abs(s-shade[p-W])>45)
+  rgba[k]=!s?19:edge?54:s*.84;rgba[k+1]=!s?24:edge?73:s*.96;rgba[k+2]=!s?34:edge?91:s*1.08;rgba[k+3]=255
+ }
+ ctx.putImageData(pixels,0,0)
+ if(caption){ctx.fillStyle='#0c1019dc';ctx.fillRect(0,H-40,W,40);ctx.fillStyle='#ffcc94';ctx.font='20px sans-serif';ctx.fillText(caption,18,H-13)}
+ return {canvas,visible}
+}
+const camera3D=i=>({a:views3D[i][1],e:views3D[i][2],x:0,y:0,zoom:1,axis:-1,slice:50})
+function capture3D(cam,name){
+ const {canvas,visible}=renderMesh(scene.mesh,cam,960,820,name)
+ return {name,cam:{...cam},url:canvas.toDataURL('image/png'),visible,checked:visible}
+}
+function modelPanel(){
+ const m=scene,mesh=m.mesh
+ const previous=m.shots.map(s=>({...s}))
+ let confirmed=false
+ modal('三维查看 · '+esc(m.file.name),`<div class="modelbox">
+ <div class="bar"><span>${mesh.dims.map(x=>+x.toFixed(3)).join(' × ')} ${mesh.step?'mm':'原始单位（STL 未声明）'}</span><small>XYZ 网格包围盒估算 · ${mesh.parts} 组网格 · ${mesh.xyz.length/9} 面</small></div>
+ <div class="modelgrid"><div>
+ <canvas id="modelview" width="760" height="610"></canvas>
+ <div class="row">${btn('−','zoom3D(.8)')}${btn('＋','zoom3D(1.25)')}${btn('复位','set3D(0)')}${btn('保存当前视角','snapshot3D()','blue')}</div>
+ <small>拖动旋转 · 滚轮缩放 · Shift 拖动平移 · 点击右侧小图切换视角</small>
+ <div class="row cut"><select id="cutAxis" aria-label="剖切方向" onchange="scene.cam.axis=this.selectedIndex-1;paint3D()"><option>不剖切</option><option>沿 X 剖切</option><option>沿 Y 剖切</option><option>沿 Z 剖切</option></select><input id="cutPos" type="range" min="1" max="99" aria-label="剖切位置" oninput="scene.cam.slice=+this.value;paint3D()"></div>
+ <small>剖切隐藏正向一侧，不封口。保存当前视角后才会加入右侧列表。</small></div>
+ <div id="shots"></div></div>
+ <p class="muted">${m.readonly?'工单原件 · 仅在本机查看':cloud?'仅将勾选的 PNG 视图及同时选择的文档原件加入附件，点击发送后交给 DeepSeek。模型原件及其他未分析文件仅随工单留档。':'本地预览，不会调用 DeepSeek。可下载当前视图，或在联网版先启用 DeepSeek 再选模型。'}</p>
+ <div class="bar">${btn('下载当前视图','download3D()')}<span id="count3D"></span>${m.readonly?pri('关闭预览','dlg.close()'):pri(cloud?'加入分析':'完成预览','apply3D()')}</div></div>`)
+ dlg.classList.add('viewer')
+ dlg.addEventListener('confirmed3d',()=>confirmed=true,{once:true})
+ dlg.onclose=()=>{if(!confirmed)m.shots=previous;dlg.classList.remove('viewer');dlg.onclose=null}
+ const cvs=$('#modelview')
+ let drag=null
+ cvs.onpointerdown=e=>{cvs.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+ cvs.onpointerup=cvs.onpointercancel=()=>drag=null
+ cvs.onpointermove=e=>{
+  if(!drag)return
+  const dx=e.clientX-drag[0],dy=e.clientY-drag[1],c=m.cam
+  drag=[e.clientX,e.clientY]
+  if(e.shiftKey){c.x+=dx/cvs.clientWidth;c.y+=dy/cvs.clientHeight}
+  else{c.a+=dx*.55;c.e=Math.max(-90,Math.min(90,c.e+dy*.55))}
+  paint3D()
+ }
+ cvs.onwheel=e=>{e.preventDefault();zoom3D(e.deltaY<0?1.15:1/1.15)}
+ shots3D();paint3D();dlg.scrollTop=0
+}
+function paint3D(){
+ const c=scene.cam,cv=$('#modelview')
+ $('#cutAxis').selectedIndex=c.axis+1;$('#cutPos').value=c.slice;$('#cutPos').disabled=c.axis<0
+ const r=renderMesh(scene.mesh,c,cv.width,cv.height)
+ cv.getContext('2d').drawImage(r.canvas,0,0)
+}
+function zoom3D(f){scene.cam.zoom=Math.max(.3,Math.min(10,scene.cam.zoom*f));paint3D()}
+function set3D(i){scene.cam={...scene.shots[i].cam};paint3D()}
+function shots3D(){
+ $('#shots').innerHTML=scene.shots.map((s,i)=>`<div><img src="${s.url}" alt="${esc(s.name)}" onclick="set3D(${i})"><label><input type="checkbox" ${s.checked?'checked':''} ${s.visible?'':'disabled'} onchange="scene.shots[${i}].checked=this.checked;count3D()"> ${esc(s.name)}${s.visible?'':'（无可见面）'}</label>${i>=7?btn('移除','scene.shots.splice('+i+',1);shots3D()','blue'):''}</div>`).join('')
+ count3D()
+}
+function count3D(){$('#count3D').textContent='已选 '+scene.shots.filter(s=>s.checked).length+' 张 · 附带文档 '+scene.docs.length+' 份'}
+function angleLabel(){
+ const c=scene.cam
+ return '自选 '+Math.round(c.a)+'° / '+Math.round(c.e)+'°'+(c.axis>=0?' · '+'XYZ'[c.axis]+' 剖切 '+c.slice+'%':'')
+}
+function snapshot3D(){
+ if(scene.shots.length>=15)return toast('请先移除部分自选视角')
+ const s=capture3D(scene.cam,angleLabel())
+ if(!s.visible)return toast('当前无可见面，请调整视角或剖切位置')
+ scene.shots.push(s);shots3D();$('#shots').scrollTop=$('#shots').scrollHeight
+}
+function download3D(){
+ const a=document.createElement('a')
+ a.href=capture3D(scene.cam,angleLabel()).url;a.download='XD-FAB-view.png';a.click()
+}
+function apply3D(){
+ const shots=scene.shots.filter(s=>s.checked)
+ if(!shots.length||shots.length+scene.docs.length>10)return toast('至少选择一张视图，连同文档最多 10 项')
+ const images=shots.map((s,i)=>new File([Uint8Array.from(atob(s.url.split(',')[1]),v=>v.charCodeAt(0))],'view-'+(i+1)+'.png',{type:'image/png'}))
+ const batch=[...images,...scene.docs]
+ if(batch.reduce((a,f)=>a+f.size,0)>24*MB)return toast('合计超过 24 MiB，请减少视图')
+ originals=cloud?batch:[];files=[scene.file.name,...scene.docs.map(f=>f.name)]
+ viewNote='附件前 '+images.length+' 张为同一模型的本地渲染图，依次为 '+shots.map(s=>s.name).join('、')+'。剖切未封口。请逐图结合可见特征分析形状、制造难点和建议工序，说明无法从图像确定的结构与尺寸。禁止假设已读取 CAD 原件。'
+ $('#files').innerHTML=files.map(esc).join(' · ')+btn('查看与调整 '+shots.length+' 张视图','modelPanel()')+btn('移除','clearAttachments()')+'<p>'+(cloud?'发送时提交选中的视图和附带文档，不发送 CAD 源文件。':'仅本地查看')+'</p>'
+ showPending()
+ dlg.dispatchEvent(new Event('confirmed3d'))
+ dlg.close()
+}
+async function openModel(list,el){
+ const models=list.filter(f=>/\.(stl|step|stp)$/i.test(f.name))
+ const docs=list.filter(f=>!models.includes(f))
+ if(models.length!==1||models[0].size>24*MB||!models[0].size)return modal('三维查看','请一次选择一个不超过 24 MiB 的 STEP、STP 或 STL。')
+ if(docs.length>9||docs.some(f=>!f.size)||docs.reduce((sum,f)=>sum+f.size,0)>=24*MB)return modal("附件超限","模型可附带最多 9 份非空文档，视图和文档合计不超过 24 MiB。")
+ if(docs.length&&(!cloud||docs.some(f=>!/[.](pdf|docx?|pptx?|jpe?g|png|gif|webp|txt|csv|md|json|xlsx?)$/i.test(f.name))))return modal('三维查看','本地查看请单独选择模型。在线可同时附带支持的文档或图片。')
+ parsing=true;$('#files').textContent='正在本机生成模型和视图…'
+ try{
+  const file=models[0],mesh=await meshFromFile(file)
+  if(el!==$('#upload'))return
+  scene={file,docs,mesh,cam:camera3D(0),shots:[]}
+  scene.shots=views3D.map(([name],i)=>capture3D(camera3D(i),name))
+  $('#files').innerHTML=btn('重新打开模型 · 尚未加入','modelPanel()')+btn('移除','clearAttachments()')
+  showPending()
+  modelPanel()
+ }catch(e){if(el===$('#upload')){scene=null;files=sourceFiles.map(f=>f.name);$('#files').innerHTML=btn('移除','clearAttachments()');showPending();modal('模型读取失败',esc(e.message)+' · 仍可留档交给管理员')}}
+ finally{parsing=false}
+}
+</script><script>// Cloud calls are opt-in for each page session.
+const localServer=!window.reviewMode&&location.protocol==='http:'&&location.hostname==='127.0.0.1'
+let aiState=null,cloud=false,waiting=false
+async function refreshAI(){
+ if(!localServer)return
+ try{
+  const r=await fetch('/api/status',{cache:'no-store',signal:AbortSignal.timeout(5000)})
+  if(!r.ok)throw Error()
+  aiState=await r.json()
+ }catch{aiState=null}
+ updateAI()
+}
+function aiLabel(){
+ if(window.reviewMode)return '在线模拟 · 说明'
+ if(waiting)return '正在整理工艺…'
+ if(cloud)return !aiState?.configured?'检查本地服务':aiState.originals?'DeepSeek · 在线模式':'DeepSeek · 仅文字'
+ return aiState?.configured?'本地规则 · 切换 AI':localServer?'DeepSeek · 待配置':'本地规则 · 接入 AI'
+}
+function updateAI(){
+ document.querySelectorAll('.aiLabel').forEach(el=>el.textContent=aiLabel())
+ const hint=document.querySelector('#aiHint')
+ if(hint)hint.textContent=aiHint()
+}
+function attachmentIssue(){
+ if(!aiState)return '无法连接本地服务。请双击「启动仙电造物.cmd」。'
+ if(!aiState.configured)return '本地服务未加载密钥。请在启动窗口按 Ctrl+C，重新启动并输入 API Key。'
+ if(aiState.model!=='deepseek-flash')return '当前模型为 '+aiState.model+'。请将 XD_MODEL 设置为 deepseek-flash 后重启服务。'
+ if(!aiState.originals)return '已使用 DeepSeek Flash，但本地服务版本过旧，无法接收附件。请在旧服务窗口按 Ctrl+C，再双击「启动仙电造物.cmd」并输入原 API Key。'
+ return ''
+}
+async function checkAttachments(){
+ const batch=originals
+ await refreshAI()
+ if(!cloud||batch!==originals||waiting||dlg.open&&!dlg.querySelector('#retryService'))return
+ if(attachmentIssue())return showAttachmentIssue()
+ dlg.close()
+ toast('附件服务已就绪，请点击发送')
+}
+function showAttachmentIssue(){
+ modal('附件尚未发送','<p id="retryService">'+esc(attachmentIssue())+'</p><p>保留此页面，服务启动后点「重新检测」。已选附件会保留，检测时不会上传。</p>'+pri('重新检测','checkAttachments()'))
+}
+function aiDetails(){
+ if(window.reviewMode)return modal('仙电造物 · 在线模拟','<p>可以体验需求提交、模拟审核与社区互动，附件在本机解析。此版本不调用云端 AI，也不向作者自动发送数据。请使用虚构资料。</p><p>体验后点击右下角反馈。提交后重新打开反馈可导出意见文件。</p>'+btn('导出已提交意见','exportOpinions()'))
+ const a=aiState
+ modal('AI 模式与用量',`<p>${localServer?(a?esc(a.model)+'　'+tag(a.configured?'密钥已加载，调用时验证':'未设置密钥'):'无法连接本地服务'):'当前由本地文件打开，只使用本地规则。'}</p>
+ ${a?`<div class="panel"><small>${a.period} · 北京时间 · 按高峰价估算</small><h2>¥ ${a.amount.toFixed(4)} / ${a.limit}</h2><div class="meter" style="width:${Math.min(100,100*a.amount/(a.limit||1))}%"></div>${a.calls} 次请求 · ${a.pending} 笔预留<br>输入 ${a.input} / 输出 ${a.output} tokens</div>`:''}
+ ${a?.configured?'':'<p>在 DeepSeek 开放平台创建密钥，双击项目根目录的「启动仙电造物.cmd」，按提示粘贴密钥。已启动时先在旧窗口按 Ctrl+C。</p><p><a class="blue" href="https://platform.deepseek.com/api_keys" target="_blank" rel="noopener noreferrer">打开官方密钥页面 ↗</a></p>'}
+ <p class="muted">在线模式会将本轮文字、最近八条对话、需求单文字（可能含文件名）、工艺目录和设备状态发往 DeepSeek。请仅使用非敏感示例，勿填写密钥或保密资料。选择并发送附件时，文档发送原件，三维模型仅发送勾选的视图，请勿提交保密资料。费用仅统计本机服务，实际以官方账单为准。</p>
+ ${localServer&&attachmentIssue()?'<p>'+esc(attachmentIssue())+'</p>':''}
+ <div class="row">${btn('使用本地规则','toggleAI(false)')}${a?.configured?pri('启用 DeepSeek','toggleAI(true)'):''}${localServer?btn('刷新服务状态','refreshAI().then(aiDetails)'):''}</div>`)
+}
+function toggleAI(enabled){
+ if(parsing)return toast("请等附件读取完成")
+ if(waiting||filing)return toast('请等当前请求结束')
+ if(enabled!==cloud&&sourceFiles.length)return toast('请先发送、留档或移除本批文件')
+ if(enabled!==cloud)clearAttachments()
+ cloud=enabled;
+ const picker=$('#upload')
+ if(picker)picker.accept=acceptedFiles()
+ dlg.close();updateAI()
+ const hint=$('#aiHint')
+ if(hint)hint.textContent=aiHint()
+}
+function acceptedFiles(){return '*/*'}
+function aiHint(){return cloud?attachmentIssue()||'DeepSeek 在线 · 文档发送原件，三维模型发送所选视图。':'本地规则演示 · 可预览附件内容，深度分析需使用联网版。'}
+function fingerprint(d){return JSON.stringify(['kind','title','material','qty','due','info','preferred'].map(k=>d[k]||''))}
+async function send(){
+ if(filing)return toast("正在保存原件")
+ if(waiting)return toast('正在处理上一条消息')
+ if(parsing)return toast('请等附件解析完成')
+ if(scene&&!viewNote)return modelPanel()
+ if(!cloud){
+  if(page==='chat'&&current())delete current().suggestion
+  return offlineSend()
+ }
+ const input=$('#prompt'),message=input.value.trim()||(files.length?'请逐份分析附件，概括制造要求，标注来源、冲突与缺失项，并推荐可行工序。':'')
+ if(!message)return toast('请输入文字或选择可解析的附件')
+ const attachments=originals.slice(),batch=sourceFiles,model=scene?.file
+ if(batch.length&&!attachments.length&&!input.value.trim())return fileOnly()
+ if(attachments.length){
+  waiting=true
+  try{await refreshAI()}finally{waiting=false;updateAI()}
+  if(input!==$('#prompt')||!cloud||attachments.length!==originals.length||attachments.some((f,i)=>f!==originals[i])||parsing)return
+  if(attachmentIssue())return showAttachmentIssue()
+ }
+ const onChat=page==='chat',original=onChat?current():null
+ const c=original?.task?null:original
+ const draft=c?.draft||{}
+ const payload={input:viewNote?message+'\n'+viewNote:message,draft,status:db.status,history:(c?.log||[]).map((text,i)=>({role:i%2?'user':'assistant',text})).slice(-8)}
+
+ if(batch.some(f=>!attachments.includes(f)&&f!==model)){
+  payload.input+='\n另有原件仅供管理员审核，你没有收到这些文件。请仅根据已收到的资料给出方案，并标明待人工核实项。'
+ }
+ if(payload.input.length>2000)return toast('请将描述缩短至 '+(2000-payload.input.length+message.length)+' 字以内')
+ let request={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}
+ if(attachments.length){
+  const body=new FormData()
+  body.append('payload',JSON.stringify(payload))
+  attachments.forEach(f=>body.append('file',f,f.name))
+  request={method:'POST',body}
+ }
+ const before=fingerprint(draft),owner=db.user,where=page
+ waiting=true;updateAI();input.disabled=true
+ try{
+  const res=await fetch('/api/chat',request)
+  const result=await res.json()
+  if(!res.ok)throw new Error(result.error)
+  aiState=result.status
+  if(owner!==db.user||page!==where||input!==$('#prompt')||before!==fingerprint(draft)){
+    return toast('页面或草稿已变更，本次结果未覆盖当前内容')
+  }
+  const records=await storeMaterials(batch,attachments,model)
+  if(input!==$('#prompt')||batch!==sourceFiles)return toast('页面已切换，请重新提交')
+  const active=c||newChat()
+  active.materials=[...active.materials||[],...records]
+  if(!active.log.length)active.log.push('已收到需求，以下是 DeepSeek 的建议。')
+  active.log.push(message+(attachments.length?'\n附件 · '+attachments.map(x=>x.name).join('、'):''),result.reply)
+  for(const [k,v] of Object.entries(result.draft))if(v||!active.draft[k])active.draft[k]=v
+  if(attachments.length)active.draft.info+='\n附件 · '+attachments.map(x=>x.name).join('、')
+  active.draft.title=active.draft.title||message.slice(0,40)
+  active.suggestion={model:aiState.model,steps:result.steps,fingerprint:fingerprint(active.draft)}
+  save();go('chat')
+ }catch(e){
+  const reason=e instanceof TypeError?'本地 AI 服务连接失败':e.message
+  toast(reason+'。输入已保留。')
+  await refreshAI()
+ }finally{waiting=false;input.disabled=false;updateAI()}
+}
+refreshAI()
+</script><script>const $=s=>document.querySelector(s), main=$('main'), dlg=$('dialog')
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const paths={up:'M12 20V4M5 11l7-7 7 7',next:'M3 12h18m-7-7 7 7-7 7',work:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',bell:'M3 18h18l-2-4V9a7 7 0 00-14 0v5zM10 21h4',plus:'M12 4v16M4 12h16',chat:'M21 12a9 9 0 11-17 4L3 21l5-1a9 9 0 0013-8M8 11h8M8 14h5',cube:'M12 2 2 7v10l10 5 10-5V7zM2 7l10 5 10-5M12 12v10',star:'M10 3Q10 12 1 12Q10 12 10 21Q10 12 19 12Q10 12 10 3M19 2v6M16 5h6'}
+const icon=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[k]+'"/></svg>'
+const btn=(s,a,c='outline')=>`<button type="button" class="${c}" onclick="${a}">${s}</button>`, pri=(s,a)=>btn(s,a,'primary')
+const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`
+const field=(label,key,v='',opts=null,attr='')=>`<label>${label}${Array.isArray(opts)?`<select name="${key}" ${attr}>${opts.map(x=>`<option ${v===x?'selected':''}>${esc(x)}</option>`).join('')}</select>`:opts==='area'?`<textarea name="${key}" ${attr}>${esc(v)}</textarea>`:`<input name="${key}" value="${esc(v)}" ${attr}>`}</label>`
+const form=(action,html,title='保存')=>`<form onsubmit="event.preventDefault();${action}(Object.fromEntries(new FormData(this)))">${html}<button class="primary">${title}</button></form>`
+function modal(title,html){dlg.classList.remove('wide');dlg.innerHTML=`<div class="bar"><h3 style="margin:0">${title}</h3>${btn('✕','dlg.close()','')}</div>`+html;dlg.showModal()}
+let timer
+function toast(s){if(dlg.open){let e=dlg.querySelector('.notice')||dlg.appendChild(document.createElement('div'));e.className='notice';e.textContent=s;return}$('#toast').textContent=s;$('#toast').className='show';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',2500)}
+const key=window.reviewMode?'xdfab-review-v06':'xdfab-v0.2',now=()=>new Date().toLocaleString('zh-CN')
+function seed(){
+ const previous=window.reviewMode?null:JSON.parse(localStorage.getItem('xdfab-v0.1')||'null')
+ const user=previous?.user||'陈同学'
+ const tasks=['铝合金支架精铣与阳极氧化','3D 打印外壳与 PCB 焊接总装'].map((title,i)=>{
+ const rows=recommend({title,kind:names[i?0:1]})
+ return {id:301+i,title,kind:names[i?0:1],owner:user,qty:'1',info:'演示项目',material:i?'PLA':'铝合金',v:1,rows,step:i,status:i?'加工中':'工艺评估',history:['示例 · V1 工艺确认'],signs:i?Object.fromEntries(reviewers(rows).map(r=>[r,'示例'])):{},archive:[],messages:[],route:i?'内部':'待评估',quote:i?{changes:'演示订单'}:null,device:'示例设备',eta:'演示交期',cost:i?'120':''}
+ })
+ for(const t of previous?.tasks||[]){
+ if(t.id>103)tasks.push({...t,legacy:true})
+ }
+ return {user,people:previous?.people||[{name:user,kind:'本课题组',role:'博士'}],invites:previous?.invites||['XDFAB'],status:ops.map(o=>o.key==='0-0'?'可用':'待验证'),notes:['会签与消息为本地模拟，工作台可选择角色。'],unread:true,feedback:previous?.feedback||[],chats:[],tasks,posts:[],reactions:{},stock:previous?.stock||[]}
+}
+let db=JSON.parse(localStorage.getItem(key)||'null')||seed(),page='',sub='',files=[],cid=0
+while(db.status.length<ops.length)db.status.push('待验证')
+if(!db.catalog3){
+ const oldNames=['增材制造','减材加工','功能印刷','焊接与装联','微组装与封装','总装与集成','激光与裁切','表面与后处理','复合与贴合','织物电子','检验与测量']
+ for(const {draft} of db.chats){
+  const i=oldNames.indexOf(draft.kind)
+  if(i>=0)draft.kind=names[i]
+  if(draft.preferred==='3-3'){draft.preferred='13-0';draft.kind=names[13]}
+ }
+ const hand=ops.findIndex(o=>o.key==='13-0'),inspect=ops.findIndex(o=>o.key==='3-3')
+ db.status[hand]=db.status[inspect];db.status[inspect]='待验证'
+ db.catalog3=true
+}
+studies.forEach(p=>Object.assign(p,db.reactions[p.art]||{}))
+function save(){localStorage.setItem(key,JSON.stringify(db))}
+function notify(s){db.notes.unshift(now()+' · '+s);db.unread=true;save()}
+function go(s){dlg.close();if(location.hash==='#'+s)render();else location.hash=s}
+function safeHash(){try{return decodeURI(location.hash.slice(1))}catch{return 'home'}}
+window.onhashchange=render
+const navs={home:'首页',chat:'智能助手',cap:'制造能力',cases:'造物社区',tasks:'我的制造'}
+function render(){
+ clearAttachments()
+ if($('#toast'))document.body.append($('#toast'));dlg.close();[page,sub]=safeHash().split('/');page=page||'home'
+ $('header').innerHTML=`<div class="wrap bar"><a class="brand" href="#home">${logo}<div>仙电造物<small>XD FAB</small></div></a><nav>${Object.entries(navs).map(([k,v])=>`<a href="#${k}" class="${k===page?'on':''}">${v}</a>`).join('')}</nav><div class="row tools">${btn(icon('work')+'工作台',"go('admin')",'blue')}${btn(icon('bell')+'<span hidden>消息</span>',"go('notes')",db.unread?'bell':'')}${btn(esc(db.user[0]),'account()','avatar')}</div></div>`
+ const view={home,chat,cap:()=>gallery(false),cases:()=>gallery(true),tasks,task:detail,admin,notes,feedback:()=>feedbackList(false)}
+ main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　在线模拟 v0.9　·　账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
+ window.scrollTo(0,0);if($('.log'))$('.log').scrollTop=999999
+}
+const section=(title,body,act='')=>`<div class="wrap section"><div class="bar"><h2>${title}</h2>${act}</div>${body}</div>`
+function compose(){return `<div class="compose"><textarea id="prompt" placeholder="描述制造需求，或添加图纸和文档…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();send()}"></textarea><div id="files" class="muted"></div><div class="bar"><div class="row"><input hidden multiple type="file" accept="${acceptedFiles()}" id="upload" onchange="attach(this)">${btn(icon('plus')+'文件 / 3D 模型',"$('input#upload').click()",'')}${btn(icon('star')+'<span class="aiLabel">'+aiLabel()+'</span>','aiDetails()','blue')}</div>${pri(icon('up')+'<span hidden>发送</span>','send()')}</div></div>`}
+function newChat(i=-1){let c={id:Date.now(),owner:db.user,log:[],draft:{kind:names[i]||'待评估',title:'',qty:'',material:'',info:'',due:''}};db.chats.unshift(c);cid=c.id;return c}
+const current=()=>db.chats.find(c=>c.id===cid&&c.owner===db.user)
+function demand(d){return field('需求名称','title',d.title,null,'required maxlength="80"')+field('制造方向','kind',d.kind,[...names,'待评估'])+'<div class="two">'+field('数量（件）','qty',d.qty,null,'type="number" min="1" placeholder="待定"')+field('材料 / 颜色','material',d.material)+'</div>'+field('期望交付','due',d.due)+field('描述与文件名','info',d.info,'area')}
+function chat(){files=[];let mine=db.chats.filter(c=>c.owner===db.user),c=current()||mine[0]||newChat();cid=c.id
+ return section('智能助手',`<div class="split"><div class="panel"><div class="bar">${btn('＋ 新对话','newChat();render()')}<select style="width:52%" onchange="cid=Number(this.value);render()">${db.chats.filter(x=>x.owner===db.user).map(x=>`<option value="${x.id}" ${x===c?'selected':''}>${esc(x.draft.title||'新对话')}</option>`).join('')}</select></div><div class="log"><div class="bubble">可以先聊想法，也可以直接提交明确的任务。<br><small><span id="aiHint">${aiHint()}</span></small></div>${c.log.map((x,i)=>i%2?'<div class="bubble mine">'+esc(x)+'</div>':'<div class="bubble">'+esc(x)+'</div>'+btn('评价回答',"feedback('AI 回答')",'blue')).join('')}</div>${compose()}</div><div class="panel"><h3>制造需求单</h3>${c.task?pri('查看已提交任务',"go('task/"+c.task+"')"):materialPanel(c,true)+form('submitTask',demand(c.draft)+'<small>下一步核对工序与推荐设备，确认后再送审。</small><hr>','预览推荐工艺表')}</div></div>`,tag('仅咨询也可以','green'))}
+async function offlineSend(){
+ let s=[$('#prompt').value.trim(),...files].filter(Boolean).join(' ');if(!s)return toast('请描述需求或选择文件')
+ const batch=sourceFiles
+ let records
+ filing=true
+ try{records=await storeMaterials(batch)}catch(e){return toast(e.message)}finally{filing=false}
+ if(batch!==sourceFiles)return
+ let c=page==='chat'?current():null;if(!c||c.task)c=newChat()
+ c.materials=[...c.materials||[],...records]
+ let d=c.draft;if(page==='chat'&&$('main form'))Object.assign(d,Object.fromEntries(new FormData($('main form'))));if(!c.log.length)c.log.push('已收到，以下为初步判断。')
+ let i=[...inferGroups(s+' '+extracts.filter(x=>x.use).map(x=>x.content.slice(0,300)).join(' '))][0]??-1;if(i>=0&&d.kind==='待评估')d.kind=names[i];else if(/支架/.test(s)&&d.kind==='待评估')d.kind=names[0]
+ d.title=d.title||s.slice(0,32);d.info+=(d.info?'\n':'')+s
+ d.qty=s.match(/(\d+)\s*(?:个|件|套|份)/)?.[1]||d.qty
+ d.material=s.match(/(?:黑色|白色|蓝色|红色)?\s*(?:PLA|ABS|树脂|PETG|铝合金|不锈钢)/i)?.[0]||d.material
+ d.due=s.match(/(?:明天|后天|今天|本周.|\d+月\d+日)(?:下午|上午|晚上)?/)?.[0]||d.due
+ i=names.indexOf(d.kind)
+ let answer=/压力|抓握/.test(d.info)&&i<0?(/范围|牛顿|N|原理验证/.test(s)?'建议先明确安装空间和验收方法，比较外购传感片与定制试样。':'先区分接触检测与连续测力。目标量程是多少？不确定可以先做原理验证。'):i<0?'先说说它要实现什么功能、装在哪里？暂不确定加工方法也可以直接交给负责人。':plan(d)+(d.qty?' 请预览工艺表。':' 需要几件？未确定可直接提交。')
+ if(/抓握|夹持/.test(s)&&/力|压/.test(s)&&i<0&&!/牛顿|N|原理验证/.test(s))answer='先确认两个问题。你只需要判断有没有夹住，还是想知道用了多大的力？夹爪上能留出多大的安装空间？'
+ if(/已有|已经有/.test(s)&&/PCB|裸板/i.test(s)&&/贴片|SMT/i.test(s)&&/准备|提供|需要哪些/.test(s))answer='已有裸板可以直接评估 SMT 贴片。请准备元件清单（BOM）、贴片坐标文件和装配图，标清极性与不贴装的位置。再说明板子数量、单面或双面贴装，以及元件由谁提供。只想咨询的话，到这里就可以了。'
+ c.log.push(s,answer);save();go('chat')
+}
+function tasks(){return section('我的制造',list(db.tasks.filter(t=>t.owner===db.user)),pri('＋ 新需求',"go('chat')"))}
+function list(arr,admin=false){return '<div class="panel">'+(arr.map(t=>`<div class="list bar"><div><small>XD-${t.id}　${esc(t.owner)}</small><br><b>${esc(t.title)}</b><br><small>${esc(t.kind)} · ${esc(t.qty||'待定')} 件 · 原件 ${t.materials?.length||0} 份 · 期望 ${esc(t.due||'待定')}</small></div><div class="row">${tag(t.status,t.status==='已完成'?'green':'')}${btn(admin?'处理':'详情',"go('"+(admin?'admin':'task')+"/"+t.id+"')")}</div></div>`).join('')||'暂无任务')+'</div>'}
+const task=()=>db.tasks.find(t=>t.id===Number(sub))
+function feedback(type='使用体验'){modal('意见反馈', (window.reviewMode?'<p>意见只保存在本机，填写后可导出文件自行回传。</p>'+btn('导出已提交意见','exportOpinions()'):'')+form('report',field('反馈类型','type',type,['使用体验','功能建议','AI 回答','制造服务','设备建议','其他'])+field('评价（可选）','rating','',['','非常满意','满意','一般','不满意'])+field('任何感受都可以告诉我们','body','','area','required maxlength="1500"')+'<label><input type="checkbox" name="anon"> 匿名反馈，不记录姓名或任务编号</label><small>演示数据仅保存在本机。匿名反馈可在提交后从管理端查看。</small><hr>','提交反馈'))}
+function report(d){if(!d.body.trim())return;db.feedback.unshift({...d,owner:d.anon?null:db.user,time:now()});notify('收到新反馈 · '+d.type);dlg.close();render();toast('已保存。可从反馈入口导出意见')}
+function feedbackList(ad){let items=db.feedback.map((f,i)=>!ad&&f.owner!==db.user?'':`<div class="list">${tag(f.type)}　${esc(f.owner||'匿名')} · ${f.time}　${esc(f.rating)}<p>${esc(f.body)}</p>${tag(f.status||'待处理')}　${esc(f.reply)} ${ad?btn('处理','reply('+i+')'):''}</div>`).join('')
+ let html='<div class="panel">'+(items||'暂无'+(ad?'':'实名')+'反馈')+'</div>';return ad?html:section('我的实名反馈',html,pri('写反馈','feedback()'))}
+function reply(i){let f=db.feedback[i];modal('处理反馈',form('respond','<input hidden name="id" value="'+i+'">'+field('进展','status',f.status,['处理中','已采纳','已解决'])+field(f.owner?'公开回复给提交者':'内部备注','reply',f.reply,'area')))}
+function respond({id,...d}){Object.assign(db.feedback[id],d);if(db.feedback[id].owner)notify('反馈处理进度 · '+d.status);save();render()}
+function notes(){db.unread=false;save();return section('消息中心','<div class="panel"><small>演示共用收件箱 · 仅站内记录，微信与邮件未接通</small>'+db.notes.map(s=>'<div class="list">'+esc(s)+'</div>').join('')+'</div>')}
+function account(){modal('个人中心 · 本机模拟',`<p>当前成员　${esc(db.user)}</p><div class="row">${btn('AI 模式与用量','aiDetails()')}${btn('消息中心',"go('notes')")}${btn('我的反馈',"go('feedback')")}${btn('邀请码注册','register()')}</div><hr>`+form('login',field('模拟登录 · 选择成员','name',db.user,db.people.map(p=>p.name)),'切换成员')+'<hr><small>没有真实身份验证。请勿输入真实联系方式、密码或敏感资料。</small>')}
+function login(d){db.user=d.name;cid=0;save();go('home')}
+function register(){modal('加入仙电造物',form('join','<p class="muted">演示邀请码 XDFAB · 请填写虚构资料，仅保存昵称与身份。</p>'+field('邀请码','code','',null,'required')+field('姓名','name','',null,'required maxlength="20"')+field('是否属于本课题组？','group','是',['是','否'],'onchange="branch(this.value)"')+'<div id="branch"></div>'+field('手机','phone','',null,'required type="tel"')+field('邮箱','email','',null,'required type="email"')+'<p id="error" class="blue"></p>','注册并体验'));branch('是')}
+function branch(v){$('#branch').innerHTML=v==='是'?field('身份','role','',['博士','硕士','本科生','博士后','教师','科研助理','其他'])+field('所属导师（学生填写）','teacher')+field('研究方向（选填）','area'):field('外部身份','role','',['校内其他师生','校外科研人员','企业用户','个人'],'onchange="external(this.value)"')+'<div id="ext"></div>';if(v==='否')external('校内其他师生')}
+function external(v){$('#ext').innerHTML=({'校内其他师生':['学院','实验室 / 导师'],'校外科研人员':['学校或研究所','院系 / 职务'],'企业用户':['企业名称','部门 / 职务','所在城市'],'个人':['地区','使用目的']})[v].map((x,i)=>field(x,'info'+i,'',null,'required')).join('')}
+function join(d){let name=d.name.trim();if(!db.invites.includes(d.code)||!name||db.people.some(p=>p.name===name))return $('#error').textContent='请检查邀请码，或更换重复昵称。';db.people.push({name,role:d.role,kind:d.group==='是'?'本课题组':'外部'});login({name})}
+const panels=['工作概览','工艺会签','制造任务','外协加工','设备管理','反馈中心','用户管理','需求分析','代录需求','材料记录']
+function admin(){if(task())return detail(true)
+ let idx=panels.indexOf(sub);if(idx<0)idx=0
+ let a=db.tasks,pending=a.filter(t=>!t.legacy&&!['已完成','加工中','待交付'].includes(t.status)),out=a.filter(t=>t.route?.includes('外协')),done=a.filter(t=>t.status==='已完成')
+ let body=()=>{switch(idx){
+ case 0:return '<div class="grid">'+[pending.length,a.length,out.length,done.length].map((x,i)=>'<div class="panel '+(i?'':'dark')+'">'+['待处理','全部任务','外协','已完成'][i]+'<b class="metric">'+x+'</b></div>').join('')+'</div><h3>优先处理</h3>'+list(pending,true)+btn('查看全部任务',"go('admin/制造任务')")
+ case 1:return queue(a)
+ case 2:return list(a,true)
+ case 3:return list(out,true)
+ case 4:return '<div class="panel">'+ops.map((c,i)=>'<div class="bar list"><b>'+c.device+'</b><select style="width:130px" onchange="db.status['+i+']=this.value;save();toast(\'已更新能力\')">'+['可用','待验证','规划采购','停机'].map(s=>'<option '+(s===db.status[i]?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')+'</div>'
+ case 5:return feedbackList(true)
+ case 6:return '<div class="panel">本地演示邀请码　'+db.invites.join('　')+btn('生成邀请码','invite()')+db.people.map(p=>'<div class="list">'+esc(p.name)+'　'+esc(p.kind)+'　'+esc(p.role)+'</div>').join('')+'</div>'
+ case 8:return '<div class="panel">'+form('submitTask',field('需求人','owner',db.user,db.people.map(p=>p.name))+demand({}),'预览推荐工艺表')+'</div>'
+ case 9:return '<div class="panel">'+form('material',field('材料名称','name','',null,'required')+field('余量 / 存放位置','stock','',null,'required'),'记录库存')+(db.stock||[]).map(x=>'<div class="list">'+esc(x.name)+'　'+esc(x.stock)+'</div>').join('')+'</div>'
+ case 7:return '<div class="panel dark"><h3>制造需求分布 · 跨工艺重复计单，含示例任务</h3>'+[...names].map(k=>{let r=a.filter(t=>!t.legacy&&t.rows.some(row=>names[row.group]===k));return k+' · '+r.length+' 单　外协订单报价 ¥'+r.reduce((s,t)=>s+(t.route==='外协'?Number(t.cost||0):0),0).toFixed(2)+'<div class="meter" style="width:'+100*r.length/a.length+'%"></div>'}).join('')+'</div>'
+ }}
+ return section('管理工作台',`<div class="split desk"><aside>${panels.map((p,i)=>btn(p,"go('admin/"+p+"')",idx===i?'active':'')).join('')}</aside><div><h3>${panels[idx]}</h3>${body()}</div></div>`,btn('返回成员视角',"go('home')"))}
+function material(d){db.stock=[d,...(db.stock||[]).filter(x=>x.name!==d.name)];save();render()}
+function invite(){db.invites.push('XD'+Date.now().toString(36).slice(-6).toUpperCase());save();render()}
+render()
+
+
+
+document.addEventListener('input',e=>{
+ if(page==='chat'&&e.target.closest('main form')&&current()&&!current().task){
+ Object.assign(current().draft,Object.fromEntries(new FormData($('main form'))));save()
+ }
+})
+</script>
+<script>// Only known examples are inserted. Sending always requires a user action.
+const demoExamples={
+ clear:'请用黑色 PLA 3D 打印 3 个桌面天线支架，底座 80 × 50 mm，明天下午交付。请给出工序和推荐设备。',
+ vague:'我想知道机器人的夹爪抓东西时用了多大的力，但还没想好怎么做。',
+ consult:'我已经有 PCB 裸板了，只做 SMT 贴片，需要准备哪些文件？'
+}
+const example=new URLSearchParams(location.search).get('example')
+if(page==='home'&&Object.hasOwn(demoExamples,example)){
+ const input=document.querySelector('#prompt')
+ input.value=demoExamples[example]
+ input.focus({preventScroll:true})
+ history.replaceState(null,'',location.pathname+'#home')
+}
+</script></body></html>
