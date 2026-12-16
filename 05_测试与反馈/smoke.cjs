@@ -1,0 +1,58 @@
+const {chromium}=require('playwright'), assert=require('node:assert/strict')
+;(async()=>{
+const b=await chromium.launch({channel:'msedge'})
+try{
+const p=await b.newPage({viewport:{width:1440,height:940}})
+p.setDefaultTimeout(3000)
+const errors=[]
+p.on('pageerror',e=>{console.log(e.message);errors.push(e.message)})
+const route=async hash=>{await p.goto(require('url').pathToFileURL(require('path').resolve('03_平台源码/index.html')).href+'#'+hash);await p.waitForFunction(h=>location.hash==='#'+encodeURI(h)&&main.innerHTML.length>100,hEncode(hash))}
+function hEncode(x){return x}
+const click=s=>p.getByText(s,{exact:true}).first().click()
+await route('home')
+await p.screenshot({path:'05_测试与反馈/home.jpg'})
+await p.fill('#prompt','黑色PLA打印3个支架，明天下午')
+await p.press('#prompt','Enter')
+await p.waitForSelector('[name=qty]')
+assert.equal(await p.inputValue('[name=qty]'),'3')
+await click('确认并提交')
+await click('工作台')
+await click('处理')
+await p.screenshot({path:'05_测试与反馈/review.jpg',fullPage:true})
+await p.selectOption('[name=act]','要求补充')
+await p.fill('[name=msg]','补尺寸')
+await click('确认处理')
+await click('我的制造')
+await click('详情')
+await p.fill('[name=msg]','20mm')
+await click('补充资料')
+await click('工作台')
+await click('处理')
+for(let i=0;i<5;i++){await p.selectOption('[name=act]',{index:1});await click('确认处理')}
+await p.reload()
+assert.equal(await p.evaluate(()=>db.tasks[0].status),'已完成')
+await click('反馈')
+await p.fill('[name=body]','建议')
+await p.check('[name=anon]')
+await click('提交反馈')
+await route('admin/反馈中心')
+await click('处理')
+await p.waitForSelector('dialog[open]')
+assert.equal(await p.evaluate(()=>db.feedback[0].owner),null)
+await p.keyboard.press('Escape')
+await p.click('.avatar')
+await click('邀请码注册')
+await p.selectOption('[name=group]','否')
+await p.selectOption('[name=role]','企业用户')
+await p.waitForSelector('[name=info2]')
+await p.keyboard.press('Escape')
+await p.reload();await p.setViewportSize({width:390,height:844})
+for(const name of ['home','chat','tasks','cap','cases','admin','admin/需求分析','notes']){
+await route(name)
+if(name==='home')await p.screenshot({path:'05_测试与反馈/mobile.jpg'})
+assert(await p.evaluate(()=>document.body.scrollWidth<=innerWidth),name)}
+assert.deepEqual(errors,[])
+console.log('PASS')
+}finally{await b.close()}
+})()
+
