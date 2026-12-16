@@ -23,6 +23,18 @@ function seed(){
  return {user,people:previous?.people||[{name:user,kind:'本课题组',role:'博士'}],invites:previous?.invites||['XDFAB'],status:ops.map(o=>o.key==='0-0'?'可用':'待验证'),notes:['会签与消息为本地模拟，工作台可选择角色。'],unread:true,feedback:previous?.feedback||[],chats:[],tasks,posts:[],reactions:{},stock:previous?.stock||[]}
 }
 let db=JSON.parse(localStorage.getItem(key)||'null')||seed(),page='',sub='',files=[],cid=0
+while(db.status.length<ops.length)db.status.push('待验证')
+if(!db.catalog3){
+ const oldNames=['增材制造','减材加工','功能印刷','焊接与装联','微组装与封装','总装与集成','激光与裁切','表面与后处理','复合与贴合','织物电子','检验与测量']
+ for(const {draft} of db.chats){
+  const i=oldNames.indexOf(draft.kind)
+  if(i>=0)draft.kind=names[i]
+  if(draft.preferred==='3-3'){draft.preferred='13-0';draft.kind=names[13]}
+ }
+ const hand=ops.findIndex(o=>o.key==='13-0'),inspect=ops.findIndex(o=>o.key==='3-3')
+ db.status[hand]=db.status[inspect];db.status[inspect]='待验证'
+ db.catalog3=true
+}
 studies.forEach(p=>Object.assign(p,db.reactions[p.art]||{}))
 function save(){localStorage.setItem(key,JSON.stringify(db))}
 function notify(s){db.notes.unshift(now()+' · '+s);db.unread=true;save()}
@@ -34,7 +46,7 @@ function render(){
  if($('#toast'))document.body.append($('#toast'));dlg.close();[page,sub]=safeHash().split('/');page=page||'home'
  $('header').innerHTML=`<div class="wrap bar"><a class="brand" href="#home">${logo}<div>仙电造物<small>XD FAB</small></div></a><nav>${Object.entries(navs).map(([k,v])=>`<a href="#${k}" class="${k===page?'on':''}">${v}</a>`).join('')}</nav><div class="row tools">${btn(icon('work')+'工作台',"go('admin')",'blue')}${btn(icon('bell')+'<span hidden>消息</span>',"go('notes')",db.unread?'bell':'')}${btn(esc(db.user[0]),'account()','avatar')}</div></div>`
  const view={home,chat,cap:()=>gallery(false),cases:()=>gallery(true),tasks,task:detail,admin,notes,feedback:()=>feedbackList(false)}
- main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.2　·　AI、账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
+ main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.3　·　AI、账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
  window.scrollTo(0,0);if($('.log'))$('.log').scrollTop=999999
 }
 const section=(title,body,act='')=>`<div class="wrap section"><div class="bar"><h2>${title}</h2>${act}</div>${body}</div>`
@@ -49,7 +61,7 @@ function send(){
  let s=[$('#prompt').value.trim(),...files].filter(Boolean).join(' ');if(!s)return toast('请描述需求或选择文件')
  let c=page==='chat'?current():null;if(!c||c.task)c=newChat()
  let d=c.draft;if(page==='chat'&&$('main form'))Object.assign(d,Object.fromEntries(new FormData($('main form'))));if(!c.log.length)c.log.push('已收到，以下为初步判断。')
- let i=matchers.findIndex(r=>r.test(s));if(i>=0&&d.kind==='待评估')d.kind=names[i];else if(/支架/.test(s)&&d.kind==='待评估')d.kind=names[0]
+ let i=[...inferGroups(s)][0]??-1;if(i>=0&&d.kind==='待评估')d.kind=names[i];else if(/支架/.test(s)&&d.kind==='待评估')d.kind=names[0]
  d.title=d.title||s.slice(0,32);d.info+=(d.info?'\n':'')+s
  d.qty=s.match(/(\d+)\s*(?:个|件|套|份)/)?.[1]||d.qty
  d.material=s.match(/(?:黑色|白色|蓝色|红色)?\s*(?:PLA|ABS|树脂|PETG|铝合金|不锈钢)/i)?.[0]||d.material
@@ -88,7 +100,7 @@ function admin(){if(task())return detail(true)
  case 6:return '<div class="panel">本地演示邀请码　'+db.invites.join('　')+btn('生成邀请码','invite()')+db.people.map(p=>'<div class="list">'+esc(p.name)+'　'+esc(p.kind)+'　'+esc(p.role)+'</div>').join('')+'</div>'
  case 8:return '<div class="panel">'+form('submitTask',field('需求人','owner',db.user,db.people.map(p=>p.name))+demand({}),'预览推荐工艺表')+'</div>'
  case 9:return '<div class="panel">'+form('material',field('材料名称','name','',null,'required')+field('余量 / 存放位置','stock','',null,'required'),'记录库存')+(db.stock||[]).map(x=>'<div class="list">'+esc(x.name)+'　'+esc(x.stock)+'</div>').join('')+'</div>'
- case 7:return '<div class="panel dark"><h3>制造需求分布 · 跨工艺重复计单，含示例任务</h3>'+[...names].map(k=>{let r=a.filter(t=>!t.legacy&&t.rows.some(row=>row.family===k));return k+' · '+r.length+' 单　外协订单报价 ¥'+r.reduce((s,t)=>s+(t.route==='外协'?Number(t.cost||0):0),0).toFixed(2)+'<div class="meter" style="width:'+100*r.length/a.length+'%"></div>'}).join('')+'</div>'
+ case 7:return '<div class="panel dark"><h3>制造需求分布 · 跨工艺重复计单，含示例任务</h3>'+[...names].map(k=>{let r=a.filter(t=>!t.legacy&&t.rows.some(row=>names[row.group]===k));return k+' · '+r.length+' 单　外协订单报价 ¥'+r.reduce((s,t)=>s+(t.route==='外协'?Number(t.cost||0):0),0).toFixed(2)+'<div class="meter" style="width:'+100*r.length/a.length+'%"></div>'}).join('')+'</div>'
  }}
  return section('管理工作台',`<div class="split desk"><aside>${panels.map((p,i)=>btn(p,"go('admin/"+p+"')",idx===i?'active':'')).join('')}</aside><div><h3>${panels[idx]}</h3>${body()}</div></div>`,btn('返回成员视角',"go('home')"))}
 function material(d){db.stock=[d,...(db.stock||[]).filter(x=>x.name!==d.name)];save();render()}
