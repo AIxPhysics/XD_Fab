@@ -891,9 +891,9 @@ function meshFromFile(file){
   try{
    const step=/\.ste?p$/i.test(file.name),buffer=await file.arrayBuffer()
    if(step&&!occtSource){
-    const r=await fetch('occt.txt')
+    const r=await fetch('occt.bin',{signal:AbortSignal.timeout(120000)})
     if(!r.ok)throw Error('三维组件加载失败，请刷新重试')
-    occtSource=await r.text()
+    occtSource=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()
    }
    url=URL.createObjectURL(new Blob([step?occtSource:'',workerSource],{type:'text/javascript'}))
    worker=new Worker(url)
