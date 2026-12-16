@@ -360,10 +360,11 @@ async function parseFiles(selected){
  for(const f of selected)await parse(f.name,async()=>new Uint8Array(await f.arrayBuffer()))
  return results
 }
+let originals=[]
 let extracts=[],parsing=false
-function clearAttachments(){files=[];extracts=[];if($('#upload'))$('#upload').value='';if($('#files'))$('#files').innerHTML=''}
+function clearAttachments(){originals=[];files=[];extracts=[];if($('#upload'))$('#upload').value='';if($('#files'))$('#files').innerHTML=''}
 function previewAttachments(){
- modal('附件内容预览', '<p class="muted">'+(cloud&&!aiState?.attachments?'旧服务兼容模式 · 合计限 2000 字符，重启服务可用长文。':'')+'仅选择可外发的非敏感资料。可删改摘录，在线发送时仅提交勾选的文件名和下方内容。PDF 最多前 40 页，仅提取文字层。</p>'+extracts.map((item,i)=>'<div class="list">'+(item.error?esc(item.name)+' · '+esc(item.error):'<label><input type="checkbox" '+(item.use?'checked':'')+' onchange="extracts['+i+'].use=this.checked"> '+esc(item.name)+(item.cut?' · 已截取':'')+'</label><textarea oninput="extracts['+i+'].content=this.value">'+esc(item.content)+'</textarea>')+'</div>').join('')+pri('完成预览','syncFiles();dlg.close()'))
+ modal('附件内容预览', '<p class="muted">离线预览，不上传。PDF 最多前 40 页，仅提取文字层。</p>'+extracts.map((item,i)=>'<div class="list">'+(item.error?esc(item.name)+' · '+esc(item.error):'<label><input type="checkbox" '+(item.use?'checked':'')+' onchange="extracts['+i+'].use=this.checked"> '+esc(item.name)+(item.cut?' · 已截取':'')+'</label><textarea oninput="extracts['+i+'].content=this.value">'+esc(item.content)+'</textarea>')+'</div>').join('')+pri('完成预览','syncFiles();dlg.close()'))
  dlg.onclose=()=>{syncFiles();dlg.onclose=null}
 }
 function syncFiles(){
@@ -375,6 +376,17 @@ async function attach(el){
  const list=Array.from(el.files)
  if(!list.length)return
  clearAttachments()
+ if(cloud){
+  if(list.some(f=>!/[.](pdf|docx?|pptx?|jpe?g|png|gif|webp|txt|csv|md|json|xlsx?)$/i.test(f.name))){
+   modal('未发送附件','DeepSeek 未提供 STEP、STL 或 ZIP 的原生三维读取接口。请直接提供模型不同视角的原图或含剖视图的 PDF。此批文件未上传，不会转成摘要。')
+   return
+  }
+  if(!aiState?.originals)return modal('需要新版服务','请关闭旧服务并重新运行启动脚本，使用 DeepSeek Flash。当前未上传任何资料。')
+  if(list.length>10||list.reduce((n,f)=>n+f.size,0)>24*MB||list.some(f=>!f.size))return toast('请选择 1 至 10 个非空文件，合计不超过 24 MiB')
+  originals=list;files=list.map(x=>x.name)
+  $('#files').innerHTML=files.map(esc).join(' · ')+btn('移除','clearAttachments()')+'<p>点击发送会将完整原件上传到 DeepSeek。仅限允许外发的资料，本轮结束后请求删除。文档按每份 1.5 元上限计入本地预算，实际费用见官方账单。</p>'
+  return
+ }
  parsing=true;$('#files').textContent='正在本机解析…'
  try{
   const items=await parseFiles(list)
