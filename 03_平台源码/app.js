@@ -46,7 +46,7 @@ function render(){
  if($('#toast'))document.body.append($('#toast'));dlg.close();[page,sub]=safeHash().split('/');page=page||'home'
  $('header').innerHTML=`<div class="wrap bar"><a class="brand" href="#home">${logo}<div>仙电造物<small>XD FAB</small></div></a><nav>${Object.entries(navs).map(([k,v])=>`<a href="#${k}" class="${k===page?'on':''}">${v}</a>`).join('')}</nav><div class="row tools">${btn(icon('work')+'工作台',"go('admin')",'blue')}${btn(icon('bell')+'<span hidden>消息</span>',"go('notes')",db.unread?'bell':'')}${btn(esc(db.user[0]),'account()','avatar')}</div></div>`
  const view={home,chat,cap:()=>gallery(false),cases:()=>gallery(true),tasks,task:detail,admin,notes,feedback:()=>feedbackList(false)}
- main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.3　·　AI、账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
+ main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.4　·　AI、账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
  window.scrollTo(0,0);if($('.log'))$('.log').scrollTop=999999
 }
 const section=(title,body,act='')=>`<div class="wrap section"><div class="bar"><h2>${title}</h2>${act}</div>${body}</div>`

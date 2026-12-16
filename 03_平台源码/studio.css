@@ -7,7 +7,7 @@ a:hover,button:hover,.active{color:#fff;background:#ffffff0c}.brand:hover{backgr
 .avatar{background:linear-gradient(130deg,#9880cc,#3e365b);color:white;font-weight:400}
 small,.muted,footer{color:#aaa8bc}
 .hero{background:#090911}.hero:before{background:radial-gradient(ellipse at 57% 55%,#4e33713b,transparent 63%);mask-image:none}
-.hero:after{background:url(workshop.png) center/cover;width:min(74%,1080px);right:max(-7%,calc(50% - 890px));height:100%;top:0;mask-image:linear-gradient(90deg,transparent 1%,black 34%,black 90%,transparent),linear-gradient(transparent,black 12%,black 85%,transparent);mask-composite:intersect}
+.hero:after{background:url(electronics.png) center/cover;width:min(74%,1080px);right:max(-7%,calc(50% - 890px));height:100%;top:0;mask-image:linear-gradient(90deg,transparent 1%,black 34%,black 90%,transparent),linear-gradient(transparent,black 12%,black 85%,transparent);mask-composite:intersect}
 .intro{width:50%;padding:78px 0 62px}
 .eyebrow{font:11px Georgia,serif;letter-spacing:3px;color:#e5cca3}.eyebrow:before{width:26px;border-top:1px solid}
 .intro h1{font:500 clamp(42px,4.7vw,74px)/1.25 "STZhongsong","SimSun",serif;margin:19px 0 13px;letter-spacing:2px;background:linear-gradient(110deg,#fff9ec 22%,#e9d2ff 66%,#aca1ff);color:transparent;background-clip:text}
@@ -59,3 +59,16 @@ html{--blue:#ffc48a}.primary,.primary:hover{background:linear-gradient(125deg,#f
 .tabs{margin:16px 0 24px;gap:6px}.tabs button{padding:7px 14px}.notebook{margin:18px 0;padding:13px;background:#ffffff06;border-radius:10px}.notebook summary{cursor:pointer;color:#ffcf98}.notebook[open] summary{margin-bottom:15px}.tag:empty{display:none}
 @media(max-width:1050px){.hero:after{right:-11%}.toolinfo{padding:13px}}
 @media(max-width:620px){.hero:after{right:0;width:100%;height:233px;background-position:center 45%;mask-image:linear-gradient(transparent,black 12%,black 65%,transparent)}.intro{padding-top:198px}.toolinfo{padding:10px 11px 14px}.toolinfo b{font-size:15px}.toolinfo small{font-size:12px;line-height:1.6}.toolinfo svg{display:none}.tabs{gap:3px}.tabs button{font-size:13px;padding:6px 9px}.quick button{padding:5px 7px;font-size:11px}.float{bottom:8px;right:8px;padding:6px 10px}}
+
+
+/* XD FAB 0.4 · rounded circuit pads and stacked fabrication layers */
+header .bar{min-height:85px}
+header .brand{gap:10px;font-size:24px;letter-spacing:2px;font-weight:700}
+header .brand svg{width:69px;height:69px}
+header .brand small{font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:7px;color:#ffce93;margin-top:2px}
+.hero:after{background-position:52% 54%}
+.art.build:before{background-image:url(fabrication.png)}
+.feed .bar small{max-width:75%}
+@media(max-width:990px){header .brand{gap:5px;font-size:21px}header .brand svg{width:57px;height:57px}header .brand small{letter-spacing:5px}}
+@media(max-width:620px){header .brand{font-size:18px}header .brand svg{width:47px;height:47px}header .brand small{font-size:9px;letter-spacing:4px}.hero:after{background-position:52% 52%}}
+@media(max-width:365px){header .brand{gap:3px;font-size:16px}header .brand svg{width:40px;height:40px}.tools .blue{padding:5px}}

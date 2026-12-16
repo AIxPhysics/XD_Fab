@@ -110,7 +110,22 @@ function recommend(d){
  return [...new Set(route)].map(op)
 }
 function plan(d){return '推荐工艺草案 · '+(recommend(d).map(x=>x.name).join(' → ')||'请先选定工艺方向')}
-const logo=`<svg viewBox="0 0 64 64" fill="none"><defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#ffeec5"/><stop offset=".52" stop-color="#fbf9ff"/><stop offset="1" stop-color="#9e84ff"/></linearGradient></defs><g stroke="url(#metal)"><ellipse cx="32" cy="32" rx="31" ry="12" transform="rotate(-42 32 32)"/><path fill="url(#metal)" d="M6 9Q20 10 33 27Q45 13 56 9Q36 27 36 33Q46 48 58 55Q42 54 30 37Q17 50 6 55Q24 40 26 31Q17 18 6 9Z"/><path d="M11 8Q26 10 39 30T56 50"/></g><path fill="#f7dcaf" d="M49 1Q49 9 56 10Q49 11 49 19Q48 11 41 10Q48 9 49 1"/></svg>`
+const logo=`<svg viewBox="0 0 80 80" fill="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="plate" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fff9ee"/><stop offset=".5" stop-color="#ffda96"/><stop offset="1" stop-color="#ff9842"/></linearGradient>
+  <linearGradient id="rail"><stop stop-color="#f98943"/><stop offset=".55" stop-color="#ffe4c2"/><stop offset="1" stop-color="#f39b47"/></linearGradient>
+ </defs>
+ <g stroke="url(#rail)" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M8 40 34 54Q40 57 46 54L72 40"/>
+  <path d="M8 52 34 66Q40 69 46 66L58 59"/>
+ </g>
+ <circle cx="66" cy="55" r="4.3" fill="#ffe5b6"/>
+ <path fill="url(#plate)" d="M8 23 33 9Q40 5 47 9L72 23Q80 28 72 33L47 47Q40 51 33 47L8 33Q0 28 8 23Z"/>
+ <g stroke="#291d21" stroke-linecap="round" stroke-width="5.5">
+  <path d="M24 19C36 19 44 37 56 37M24 37C36 37 44 19 56 19"/>
+ </g>
+ <g fill="#291d21"><circle cx="24" cy="19" r="4.1"/><circle cx="56" cy="19" r="4.1"/><circle cx="24" cy="37" r="4.1"/><circle cx="56" cy="37" r="4.1"/></g>
+ </svg>`
 // Presentation order is independent of persisted operation keys.
 const tiles=[
  [0,'定制工装、复杂结构、玩具手办'],
@@ -135,5 +150,5 @@ function about(i){
  modal(names[i],'<p>'+tiles.find(t=>t[0]===i)[1]+'</p><p class="muted">'+(i===12?'芯片流片按合作方工艺平台评估。封装、贴片可单独选择。':i===11?'制板交付裸板。需要装元件时，请同时说明 SMT 或手焊需求。':'选择工序，带入制造助手')+'</p>'+ops.filter(x=>x.group===i).map(x=>`<div class="list bar"><div><b>${x.name}</b><br><small>${x.device}</small></div>${btn('选用',"start("+i+",'"+x.key+"')")}</div>`).join('')+'<hr>'+pri('咨询这类工艺','start('+i+')'))
 }
 function start(i,k){const c=newChat(i);c.draft.preferred=k||'';c.draft.title=k?op(k).name:'';c.log.push(caps[i][3]+'。请描述样件和要求。');save();go('chat')}
-function home(){files=[];return `<div class="hero"><div class="wrap"><div class="intro"><div class="eyebrow">XIDIAN　 /　 FABRICATION STUDIO</div><h1>让想象<span>，</span>成形。</h1><p>仙电造物　·　从灵感到实物的智能制造工坊</p>${compose()}<div class="row quick">${[0,11,3,12].map(i=>btn(names[i],'start('+i+')')).join('')}</div></div></div></div>`+section('制造能力',cards(),btn('探索全部工艺 '+icon('next'),"go('cap')",'blue'))+section('造物社区',feed(3),btn('进入社区 '+icon('next'),"go('cases')",'blue'))}
+function home(){files=[];return `<div class="hero"><div class="wrap"><div class="intro"><div class="eyebrow">XIDIAN　 /　 FABRICATION STUDIO</div><h1>让想象<span>，</span>成形。</h1><p>仙电造物　·　从灵感到实物的智能制造工坊</p>${compose()}<div class="row quick">${[0,11,3,12].map(i=>btn(names[i],'start('+i+')')).join('')}</div></div></div></div>`+section('制造能力',cards(),btn('探索全部工艺 '+icon('next'),"go('cap')",'blue'))+section('造物社区',feed(6),btn('进入社区 '+icon('next'),"go('cases')",'blue'))}
 function gallery(ex){return ex?community():section('制造能力','<p class="muted">从想做的东西找到工艺，点开查看工序与设备建议。图片均为示意。</p>'+cards(tiles.length))}
