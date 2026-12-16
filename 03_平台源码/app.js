@@ -74,6 +74,8 @@ async function offlineSend(){
  d.due=s.match(/(?:明天|后天|今天|本周.|\d+月\d+日)(?:下午|上午|晚上)?/)?.[0]||d.due
  i=names.indexOf(d.kind)
  let answer=/压力|抓握/.test(d.info)&&i<0?(/范围|牛顿|N|原理验证/.test(s)?'建议先明确安装空间和验收方法，比较外购传感片与定制试样。':'先区分接触检测与连续测力。目标量程是多少？不确定可以先做原理验证。'):i<0?'先说说它要实现什么功能、装在哪里？暂不确定加工方法也可以直接交给负责人。':plan(d)+(d.qty?' 请预览工艺表。':' 需要几件？未确定可直接提交。')
+ if(/抓握|夹持|夹爪/.test(s)&&/力|压/.test(s)&&i<0&&!/牛顿|N|原理验证/.test(s))answer='可以先在夹爪内侧做一个测力样件。你需要读出具体的力值，还是只需比较抓得松紧？夹爪内侧有多大的安装空间？'
+ if(/已有|已经有/.test(s)&&/PCB|裸板/i.test(s)&&/贴片|SMT/i.test(s)&&/准备|提供|需要哪些/.test(s))answer='已有裸板可以直接评估 SMT 贴片。请准备元件清单（BOM）、贴片坐标文件和装配图，标清极性与不贴装的位置。再说明板子数量、单面或双面贴装，以及元件由谁提供。只想咨询的话，到这里就可以了。'
  c.log.push(s,answer);save();go('chat')
 }
 function tasks(){return section('我的制造',list(db.tasks.filter(t=>t.owner===db.user)),pri('＋ 新需求',"go('chat')"))}

@@ -13,6 +13,43 @@ function exportOpinions(){
 </script>`
 const worker='const occtBytes="'+read('occt/occt-import-js.wasm','base64')+'";\n'+read('occt/occt-import-js.js')+'\n'
 const licenses=['license.occt-import-js.txt','license.occt.txt'].map(f=>read('occt/'+f)).join('\n')
+if(process.argv.includes('--pages')){
+ const out=path.resolve(base,'../.pages')
+ fs.mkdirSync(out,{recursive:true})
+ const write=(file,data)=>fs.writeFileSync(path.join(out,file),data)
+ const page=read('template.html')
+  .replace('<title>','<title>在线演示 · ')
+  .replace('<body>',()=>'<body>'+review)
+  .replace('<script src="ai.js">','<script src="materials.js"></script><script src="model.js"></script><script src="ai.js">')
+  .replace('</body>','<script src="examples.js"></script></body>')
+ write('.nojekyll','')
+ const images=[]
+ for(const name of ['style.css','studio.css','catalog.js','workflow.js','community.js','pdf-bundle.js','attachments.js','materials.js','ai.js','app.js','electronics.png','fabrication.png','magnetism.png','processes.png','stories.png']){
+  if(name.endsWith('.png'))images.push(require('sharp')(path.join(base,name)).webp({quality:85}).toFile(path.join(out,name.replace('.png','.webp'))))
+  else write(name,read(name).replaceAll('离线审阅','在线模拟').replaceAll('离线预览','本地预览').replaceAll('本地原型 v0.9','在线模拟 v0.9').replace(/url\((hero|grid)\.png\)/g,'none'))
+ }
+ write('examples.js',fs.readFileSync(path.join(__dirname,'examples.js')))
+ write('occt.txt',worker)
+ write('licenses.txt','occt-import-js 0.0.23 https://github.com/kovacsv/occt-import-js\n'+licenses)
+ write('model.js','const workerSource='+JSON.stringify(read('model-worker.js'))+';let occtSource;\n'+read('model.js').replace('   url=URL.createObjectURL',`   if(step&&!occtSource){
+    const r=await fetch('occt.txt')
+    if(!r.ok)throw Error('三维组件加载失败，请刷新重试')
+    occtSource=await r.text()
+   }
+   url=URL.createObjectURL`))
+ const inline=name=>fs.readFileSync(path.join(out,name),'utf8')
+ const html=page.replace(/<link rel="stylesheet" href="(\w+\.css)">/g,(_,name)=>'<style>'+inline(name).replace(/url\((\w+)\.png\)/g,'url($1.webp)')+'</style>')
+  .replace('<script src="pdf-bundle.js"></script>','')
+  .replace(/<script src="([\w-]+\.js)"><\/script>/g,(_,name)=>'<script>'+inline(name).replace('async function pdfText(b){',`async function pdfText(b){
+ if(typeof pdfCode==='undefined')await new Promise((ok,fail)=>{
+  const script=document.createElement('script')
+  script.src='pdf-bundle.js';script.onload=ok;script.onerror=()=>fail(Error('无法加载 PDF 组件'))
+  document.head.appendChild(script)
+ })
+ `).replace(/<\/script/gi,'<\\/script')+'</script>')
+ Promise.all(images).then(()=>write('index.html',html)).catch(e=>{console.error(e);process.exitCode=1})
+ return
+}
 const modelScripts=read('materials.js')+'\n'+'const workerSource='+JSON.stringify(read('model-worker.js'))+';const occtSource='+JSON.stringify(worker)+';\n'+read('model.js')+'\n/* occt-import-js 0.0.23 https://github.com/kovacsv/occt-import-js\n'+licenses.replaceAll('*/','* /')+'\n*/'
 const source=read('template.html').replace('<script src="ai.js">',()=>'<script>'+modelScripts.replace(/<\/script/gi,'<\\/script')+'</script><script src="ai.js">')
 const web=source.replace(/<script src="(pdf-bundle|attachments).js"><\/script>/g,(_,f)=>'<script>'+read(f+'.js')+'</script>')
