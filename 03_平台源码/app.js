@@ -9,9 +9,9 @@ const form=(action,html,title='保存')=>`<form onsubmit="event.preventDefault()
 function modal(title,html){dlg.classList.remove('wide');dlg.innerHTML=`<div class="bar"><h3 style="margin:0">${title}</h3>${btn('✕','dlg.close()','')}</div>`+html;dlg.showModal()}
 let timer
 function toast(s){if(dlg.open){let e=dlg.querySelector('.notice')||dlg.appendChild(document.createElement('div'));e.className='notice';e.textContent=s;return}$('#toast').textContent=s;$('#toast').className='show';clearTimeout(timer);timer=setTimeout(()=>$('#toast').className='',2500)}
-const key='xdfab-v0.2',now=()=>new Date().toLocaleString('zh-CN')
+const key=window.reviewMode?'xdfab-review-v06':'xdfab-v0.2',now=()=>new Date().toLocaleString('zh-CN')
 function seed(){
- const previous=JSON.parse(localStorage.getItem('xdfab-v0.1')||'null')
+ const previous=window.reviewMode?null:JSON.parse(localStorage.getItem('xdfab-v0.1')||'null')
  const user=previous?.user||'陈同学'
  const tasks=['铝合金支架精铣与阳极氧化','3D 打印外壳与 PCB 焊接总装'].map((title,i)=>{
  const rows=recommend({title,kind:names[i?0:1]})
@@ -43,15 +43,15 @@ function safeHash(){try{return decodeURI(location.hash.slice(1))}catch{return 'h
 window.onhashchange=render
 const navs={home:'首页',chat:'智能助手',cap:'制造能力',cases:'造物社区',tasks:'我的制造'}
 function render(){
+ clearAttachments()
  if($('#toast'))document.body.append($('#toast'));dlg.close();[page,sub]=safeHash().split('/');page=page||'home'
  $('header').innerHTML=`<div class="wrap bar"><a class="brand" href="#home">${logo}<div>仙电造物<small>XD FAB</small></div></a><nav>${Object.entries(navs).map(([k,v])=>`<a href="#${k}" class="${k===page?'on':''}">${v}</a>`).join('')}</nav><div class="row tools">${btn(icon('work')+'工作台',"go('admin')",'blue')}${btn(icon('bell')+'<span hidden>消息</span>',"go('notes')",db.unread?'bell':'')}${btn(esc(db.user[0]),'account()','avatar')}</div></div>`
  const view={home,chat,cap:()=>gallery(false),cases:()=>gallery(true),tasks,task:detail,admin,notes,feedback:()=>feedbackList(false)}
- main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.5　·　账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
+ main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.6　·　账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
  window.scrollTo(0,0);if($('.log'))$('.log').scrollTop=999999
 }
 const section=(title,body,act='')=>`<div class="wrap section"><div class="bar"><h2>${title}</h2>${act}</div>${body}</div>`
-function compose(){return `<div class="compose"><textarea id="prompt" placeholder="描述你的制造需求，或上传图纸、模型…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();send()}"></textarea><div id="files" class="muted"></div><div class="bar"><div class="row"><input hidden multiple type="file" id="upload" onchange="attach(this)">${btn(icon('plus')+'添加文件',"$('input#upload').click()",'')}${btn(icon('star')+'<span class="aiLabel">'+aiLabel()+'</span>','aiDetails()','blue')}</div>${pri(icon('up')+'<span hidden>发送</span>','send()')}</div></div>`}
-function attach(el){files=Array.from(el.files,x=>x.name);$('#files').textContent=files.join(' / ')+'（仅记录文件名）';if(files.length)$('#files').insertAdjacentHTML('beforeend',btn('移除','files=[];document.getElementById(\'upload\').value=\'\';document.getElementById(\'files\').textContent=\'\'','blue'))}
+function compose(){return `<div class="compose"><textarea id="prompt" placeholder="描述你的制造需求，或上传图纸、模型…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();send()}"></textarea><div id="files" class="muted"></div><div class="bar"><div class="row"><input hidden multiple type="file" accept=".zip,.doc,.docx,.pdf,.step,.stp,.stl,.txt,.csv,.md" id="upload" onchange="attach(this)">${btn(icon('plus')+'添加文件',"$('input#upload').click()",'')}${btn(icon('star')+'<span class="aiLabel">'+aiLabel()+'</span>','aiDetails()','blue')}</div>${pri(icon('up')+'<span hidden>发送</span>','send()')}</div></div>`}
 function newChat(i=-1){let c={id:Date.now(),owner:db.user,log:[],draft:{kind:names[i]||'待评估',title:'',qty:'',material:'',info:'',due:''}};db.chats.unshift(c);cid=c.id;return c}
 const current=()=>db.chats.find(c=>c.id===cid&&c.owner===db.user)
 function demand(d){return field('需求名称','title',d.title,null,'required maxlength="80"')+field('制造方向','kind',d.kind,[...names,'待评估'])+'<div class="two">'+field('数量（件）','qty',d.qty,null,'type="number" min="1" placeholder="待定"')+field('材料 / 颜色','material',d.material)+'</div>'+field('期望交付','due',d.due)+field('描述与文件名','info',d.info,'area')}
@@ -61,7 +61,7 @@ function offlineSend(){
  let s=[$('#prompt').value.trim(),...files].filter(Boolean).join(' ');if(!s)return toast('请描述需求或选择文件')
  let c=page==='chat'?current():null;if(!c||c.task)c=newChat()
  let d=c.draft;if(page==='chat'&&$('main form'))Object.assign(d,Object.fromEntries(new FormData($('main form'))));if(!c.log.length)c.log.push('已收到，以下为初步判断。')
- let i=[...inferGroups(s)][0]??-1;if(i>=0&&d.kind==='待评估')d.kind=names[i];else if(/支架/.test(s)&&d.kind==='待评估')d.kind=names[0]
+ let i=[...inferGroups(s+' '+extracts.filter(x=>x.use).map(x=>x.content.slice(0,300)).join(' '))][0]??-1;if(i>=0&&d.kind==='待评估')d.kind=names[i];else if(/支架/.test(s)&&d.kind==='待评估')d.kind=names[0]
  d.title=d.title||s.slice(0,32);d.info+=(d.info?'\n':'')+s
  d.qty=s.match(/(\d+)\s*(?:个|件|套|份)/)?.[1]||d.qty
  d.material=s.match(/(?:黑色|白色|蓝色|红色)?\s*(?:PLA|ABS|树脂|PETG|铝合金|不锈钢)/i)?.[0]||d.material
@@ -73,8 +73,8 @@ function offlineSend(){
 function tasks(){return section('我的制造',list(db.tasks.filter(t=>t.owner===db.user)),pri('＋ 新需求',"go('chat')"))}
 function list(arr,admin=false){return '<div class="panel">'+(arr.map(t=>`<div class="list bar"><div><small>XD-${t.id}　${esc(t.owner)}</small><br><b>${esc(t.title)}</b><br><small>${esc(t.kind)} · ${esc(t.qty||'待定')} 件 · 期望 ${esc(t.due||'待定')}</small></div><div class="row">${tag(t.status,t.status==='已完成'?'green':'')}${btn(admin?'处理':'详情',"go('"+(admin?'admin':'task')+"/"+t.id+"')")}</div></div>`).join('')||'暂无任务')+'</div>'}
 const task=()=>db.tasks.find(t=>t.id===Number(sub))
-function feedback(type='使用体验'){modal('意见反馈',form('report',field('反馈类型','type',type,['使用体验','功能建议','AI 回答','制造服务','设备建议','其他'])+field('评价（可选）','rating','',['','非常满意','满意','一般','不满意'])+field('任何感受都可以告诉我们','body','','area','required maxlength="1500"')+'<label><input type="checkbox" name="anon"> 匿名反馈，不记录姓名或任务编号</label><small>演示数据仅保存在本机。匿名反馈可在提交后从管理端查看。</small><hr>','提交反馈'))}
-function report(d){if(!d.body.trim())return;db.feedback.unshift({...d,owner:d.anon?null:db.user,time:now()});notify('收到新反馈 · '+d.type);dlg.close();render();toast('感谢反馈，已保存到本机')}
+function feedback(type='使用体验'){modal('意见反馈', (window.reviewMode?'<p>意见只保存在本机，填写后可导出文件自行回传。</p>'+btn('导出已提交意见','exportOpinions()'):'')+form('report',field('反馈类型','type',type,['使用体验','功能建议','AI 回答','制造服务','设备建议','其他'])+field('评价（可选）','rating','',['','非常满意','满意','一般','不满意'])+field('任何感受都可以告诉我们','body','','area','required maxlength="1500"')+'<label><input type="checkbox" name="anon"> 匿名反馈，不记录姓名或任务编号</label><small>演示数据仅保存在本机。匿名反馈可在提交后从管理端查看。</small><hr>','提交反馈'))}
+function report(d){if(!d.body.trim())return;db.feedback.unshift({...d,owner:d.anon?null:db.user,time:now()});notify('收到新反馈 · '+d.type);dlg.close();render();toast('已保存。可从反馈入口导出意见')}
 function feedbackList(ad){let items=db.feedback.map((f,i)=>!ad&&f.owner!==db.user?'':`<div class="list">${tag(f.type)}　${esc(f.owner||'匿名')} · ${f.time}　${esc(f.rating)}<p>${esc(f.body)}</p>${tag(f.status||'待处理')}　${esc(f.reply)} ${ad?btn('处理','reply('+i+')'):''}</div>`).join('')
  let html='<div class="panel">'+(items||'暂无'+(ad?'':'实名')+'反馈')+'</div>';return ad?html:section('我的实名反馈',html,pri('写反馈','feedback()'))}
 function reply(i){let f=db.feedback[i];modal('处理反馈',form('respond','<input hidden name="id" value="'+i+'">'+field('进展','status',f.status,['处理中','已采纳','已解决'])+field(f.owner?'公开回复给提交者':'内部备注','reply',f.reply,'area')))}
