@@ -33,22 +33,23 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),zip=
  await p.goto(offline?require('url').pathToFileURL(require('path').resolve('仙电造物-离线审阅.html')).href:'http://127.0.0.1:'+srv.address().port)
  if(!offline){await p.getByText('本地规则 · 切换 AI').click();await p.getByText('启用 DeepSeek').click()}
  await p.setInputFiles('#upload',{name:'test.zip',mimeType:'application/zip',buffer})
- await p.waitForSelector('dialog[open]')
+ if(offline)await p.waitForSelector('dialog[open]')
  if(offline){
  const items=await p.evaluate(()=>extracts);console.log(items)
  assert(items.every(x=>x.use));assert(items[1].content.includes('TEST-PDF-120'));assert(items[0].content.includes('夹具'))
  await p.locator('dialog input').last().uncheck()
  await p.getByText('完成预览').click()
  }else{
- await p.getByText('未发送附件').waitFor()
+ await p.getByText('仅留档，不发 AI').waitFor()
  assert.equal(sent,undefined)
- await p.keyboard.press('Escape')
- await p.setInputFiles('#upload',{name:'原件.pdf',mimeType:'application/pdf',buffer:original})
+ await p.locator('#files').getByText('移除').click()
+ await p.setInputFiles('#upload',[{name:'原件.pdf',mimeType:'application/pdf',buffer:original},{name:'工程.zip',mimeType:'application/zip',buffer}])
  await p.click('.compose .primary')
  await p.getByText('已读取测试资料').waitFor()
  assert.deepEqual(sent[0],{type:'file',file_id:'file-api-test'})
  assert(!sent[1].text.includes('TEST-PDF-120'))
  assert(deleted)
+ assert.deepEqual(await p.evaluate(()=>current().materials.map(f=>[f.name,f.use])),[['原件.pdf','原件已交 AI'],['工程.zip','仅工单留档']])
  }
  if(offline){
  await p.click('.float');await p.fill('[name=body]','测试意见')
@@ -60,5 +61,3 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),zip=
  console.log('PASS')
  }finally{await browser.close();srv.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})
-
-

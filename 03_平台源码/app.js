@@ -47,19 +47,25 @@ function render(){
  if($('#toast'))document.body.append($('#toast'));dlg.close();[page,sub]=safeHash().split('/');page=page||'home'
  $('header').innerHTML=`<div class="wrap bar"><a class="brand" href="#home">${logo}<div>仙电造物<small>XD FAB</small></div></a><nav>${Object.entries(navs).map(([k,v])=>`<a href="#${k}" class="${k===page?'on':''}">${v}</a>`).join('')}</nav><div class="row tools">${btn(icon('work')+'工作台',"go('admin')",'blue')}${btn(icon('bell')+'<span hidden>消息</span>',"go('notes')",db.unread?'bell':'')}${btn(esc(db.user[0]),'account()','avatar')}</div></div>`
  const view={home,chat,cap:()=>gallery(false),cases:()=>gallery(true),tasks,task:detail,admin,notes,feedback:()=>feedbackList(false)}
- main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.7　·　账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
+ main.innerHTML=(Object.hasOwn(view,page)?view[page]:home)()+`<footer class="wrap bar"><span>仙电造物　/　XD FAB　·　本地原型 v0.9　·　账号与通知均为模拟</span>${btn('我的反馈',"go('feedback')",'blue')}</footer>${btn(icon('chat')+'反馈','feedback()','float')}`
  window.scrollTo(0,0);if($('.log'))$('.log').scrollTop=999999
 }
 const section=(title,body,act='')=>`<div class="wrap section"><div class="bar"><h2>${title}</h2>${act}</div>${body}</div>`
-function compose(){return `<div class="compose"><textarea id="prompt" placeholder="描述制造需求，或添加图纸和文档…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();send()}"></textarea><div id="files" class="muted"></div><div class="bar"><div class="row"><input hidden multiple type="file" accept="${acceptedFiles()}" id="upload" onchange="attach(this)">${btn(icon('plus')+'添加文件',"$('input#upload').click()",'')}${btn(icon('star')+'<span class="aiLabel">'+aiLabel()+'</span>','aiDetails()','blue')}</div>${pri(icon('up')+'<span hidden>发送</span>','send()')}</div></div>`}
+function compose(){return `<div class="compose"><textarea id="prompt" placeholder="描述制造需求，或添加图纸和文档…" onkeydown="if(event.key==='Enter'&&!event.shiftKey&&!event.isComposing){event.preventDefault();send()}"></textarea><div id="files" class="muted"></div><div class="bar"><div class="row"><input hidden multiple type="file" accept="${acceptedFiles()}" id="upload" onchange="attach(this)">${btn(icon('plus')+'文件 / 3D 模型',"$('input#upload').click()",'')}${btn(icon('star')+'<span class="aiLabel">'+aiLabel()+'</span>','aiDetails()','blue')}</div>${pri(icon('up')+'<span hidden>发送</span>','send()')}</div></div>`}
 function newChat(i=-1){let c={id:Date.now(),owner:db.user,log:[],draft:{kind:names[i]||'待评估',title:'',qty:'',material:'',info:'',due:''}};db.chats.unshift(c);cid=c.id;return c}
 const current=()=>db.chats.find(c=>c.id===cid&&c.owner===db.user)
 function demand(d){return field('需求名称','title',d.title,null,'required maxlength="80"')+field('制造方向','kind',d.kind,[...names,'待评估'])+'<div class="two">'+field('数量（件）','qty',d.qty,null,'type="number" min="1" placeholder="待定"')+field('材料 / 颜色','material',d.material)+'</div>'+field('期望交付','due',d.due)+field('描述与文件名','info',d.info,'area')}
 function chat(){files=[];let mine=db.chats.filter(c=>c.owner===db.user),c=current()||mine[0]||newChat();cid=c.id
- return section('智能助手',`<div class="split"><div class="panel"><div class="bar">${btn('＋ 新对话','newChat();render()')}<select style="width:52%" onchange="cid=Number(this.value);render()">${db.chats.filter(x=>x.owner===db.user).map(x=>`<option value="${x.id}" ${x===c?'selected':''}>${esc(x.draft.title||'新对话')}</option>`).join('')}</select></div><div class="log"><div class="bubble">可以先聊想法，也可以直接提交明确的任务。<br><small><span id="aiHint">${aiHint()}</span></small></div>${c.log.map((x,i)=>i%2?'<div class="bubble mine">'+esc(x)+'</div>':'<div class="bubble">'+esc(x)+'</div>'+btn('评价回答',"feedback('AI 回答')",'blue')).join('')}</div>${compose()}</div><div class="panel"><h3>制造需求单</h3>${c.task?pri('查看已提交任务',"go('task/"+c.task+"')"):form('submitTask',demand(c.draft)+'<small>下一步核对工序与推荐设备，确认后再送审。</small><hr>','预览推荐工艺表')}</div></div>`,tag('仅咨询也可以','green'))}
-function offlineSend(){
+ return section('智能助手',`<div class="split"><div class="panel"><div class="bar">${btn('＋ 新对话','newChat();render()')}<select style="width:52%" onchange="cid=Number(this.value);render()">${db.chats.filter(x=>x.owner===db.user).map(x=>`<option value="${x.id}" ${x===c?'selected':''}>${esc(x.draft.title||'新对话')}</option>`).join('')}</select></div><div class="log"><div class="bubble">可以先聊想法，也可以直接提交明确的任务。<br><small><span id="aiHint">${aiHint()}</span></small></div>${c.log.map((x,i)=>i%2?'<div class="bubble mine">'+esc(x)+'</div>':'<div class="bubble">'+esc(x)+'</div>'+btn('评价回答',"feedback('AI 回答')",'blue')).join('')}</div>${compose()}</div><div class="panel"><h3>制造需求单</h3>${c.task?pri('查看已提交任务',"go('task/"+c.task+"')"):materialPanel(c,true)+form('submitTask',demand(c.draft)+'<small>下一步核对工序与推荐设备，确认后再送审。</small><hr>','预览推荐工艺表')}</div></div>`,tag('仅咨询也可以','green'))}
+async function offlineSend(){
  let s=[$('#prompt').value.trim(),...files].filter(Boolean).join(' ');if(!s)return toast('请描述需求或选择文件')
+ const batch=sourceFiles
+ let records
+ filing=true
+ try{records=await storeMaterials(batch)}catch(e){return toast(e.message)}finally{filing=false}
+ if(batch!==sourceFiles)return
  let c=page==='chat'?current():null;if(!c||c.task)c=newChat()
+ c.materials=[...c.materials||[],...records]
  let d=c.draft;if(page==='chat'&&$('main form'))Object.assign(d,Object.fromEntries(new FormData($('main form'))));if(!c.log.length)c.log.push('已收到，以下为初步判断。')
  let i=[...inferGroups(s+' '+extracts.filter(x=>x.use).map(x=>x.content.slice(0,300)).join(' '))][0]??-1;if(i>=0&&d.kind==='待评估')d.kind=names[i];else if(/支架/.test(s)&&d.kind==='待评估')d.kind=names[0]
  d.title=d.title||s.slice(0,32);d.info+=(d.info?'\n':'')+s
@@ -71,7 +77,7 @@ function offlineSend(){
  c.log.push(s,answer);save();go('chat')
 }
 function tasks(){return section('我的制造',list(db.tasks.filter(t=>t.owner===db.user)),pri('＋ 新需求',"go('chat')"))}
-function list(arr,admin=false){return '<div class="panel">'+(arr.map(t=>`<div class="list bar"><div><small>XD-${t.id}　${esc(t.owner)}</small><br><b>${esc(t.title)}</b><br><small>${esc(t.kind)} · ${esc(t.qty||'待定')} 件 · 期望 ${esc(t.due||'待定')}</small></div><div class="row">${tag(t.status,t.status==='已完成'?'green':'')}${btn(admin?'处理':'详情',"go('"+(admin?'admin':'task')+"/"+t.id+"')")}</div></div>`).join('')||'暂无任务')+'</div>'}
+function list(arr,admin=false){return '<div class="panel">'+(arr.map(t=>`<div class="list bar"><div><small>XD-${t.id}　${esc(t.owner)}</small><br><b>${esc(t.title)}</b><br><small>${esc(t.kind)} · ${esc(t.qty||'待定')} 件 · 原件 ${t.materials?.length||0} 份 · 期望 ${esc(t.due||'待定')}</small></div><div class="row">${tag(t.status,t.status==='已完成'?'green':'')}${btn(admin?'处理':'详情',"go('"+(admin?'admin':'task')+"/"+t.id+"')")}</div></div>`).join('')||'暂无任务')+'</div>'}
 const task=()=>db.tasks.find(t=>t.id===Number(sub))
 function feedback(type='使用体验'){modal('意见反馈', (window.reviewMode?'<p>意见只保存在本机，填写后可导出文件自行回传。</p>'+btn('导出已提交意见','exportOpinions()'):'')+form('report',field('反馈类型','type',type,['使用体验','功能建议','AI 回答','制造服务','设备建议','其他'])+field('评价（可选）','rating','',['','非常满意','满意','一般','不满意'])+field('任何感受都可以告诉我们','body','','area','required maxlength="1500"')+'<label><input type="checkbox" name="anon"> 匿名反馈，不记录姓名或任务编号</label><small>演示数据仅保存在本机。匿名反馈可在提交后从管理端查看。</small><hr>','提交反馈'))}
 function report(d){if(!d.body.trim())return;db.feedback.unshift({...d,owner:d.anon?null:db.user,time:now()});notify('收到新反馈 · '+d.type);dlg.close();render();toast('已保存。可从反馈入口导出意见')}

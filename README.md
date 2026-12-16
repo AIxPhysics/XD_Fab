@@ -1,4 +1,14 @@
-# 仙电造物 · XD FAB 0.7
+# 仙电造物 · XD FAB 0.9
+
+**工单资料** 在会话中选择文件，发送成功或点「仅留档，不发 AI」后，原件进入制造需求单。可分批追加，每批最多 100 MiB。送审前可移除。在线分析只发送标注的文档、图片和所选视图。ZIP 等其他文件保留原件，不发给 DeepSeek。若分析失败，仍可选择仅留档。需求方在已提交项目中可用「补交原件」补充资料，补交不自动修改已签署的工艺表。
+
+工作台 → 处理 → 工单资料。可预览常用图片、文本、PDF 和三维模型，其他格式下载查看。整单 ZIP 包含清单和编号原件，超过 512 MiB 请逐份下载。工单存于 localStorage，文件存于同一浏览器和站点的 IndexedDB。模拟账号共用本机数据，无真实权限隔离或跨设备同步。不要使用敏感资料。清除站点数据、浏览器回收空间或结束隐私会话可能导致丢失，请另存备份。历史文件名不能恢复原件。
+
+**三维查看与多视角分析** 在首页或智能助手点「文件 / 3D 模型」。每次打开一个 STEP、STP 或 STL（不超过 24 MiB、90 万个三角面）。ZIP 请先解压。拖动旋转，Shift 拖动平移，滚轮缩放。默认生成六面正投影和等轴测图，剖切或放大后点「保存当前视角」添加特写。剖切不封口，网格包围盒为估算值，STL 单位需自行说明。
+
+在线分析先启用 DeepSeek Flash，再选模型。可同时选择文档。勾选视图并点「加入分析」，点击发送后才上传所选 PNG 和附带文档原件。三维源文件留在浏览器中。离开页面会清空未提交的附件。图片无法确认公差和全部内部结构，建议同时提供标注图。离线审阅版可查看和下载视图。
+
+STEP 解析使用 [occt-import-js 0.0.23](https://github.com/kovacsv/occt-import-js) 与 Open CASCADE。库文件和许可见 03_平台源码/occt，许可也嵌入页面。替换兼容的 JS 和 WASM 后运行 `node 06_部署与维护/package.cjs` 重建两个页面。
 
 **接入 DeepSeek** 请阅读 [开通与使用](06_部署与维护/DeepSeek接入.md)，双击 [启动仙电造物.cmd](启动仙电造物.cmd) 后打开 http://127.0.0.1:8765 ，在输入框底部切换到 DeepSeek。默认先使用本地规则。
 
@@ -26,11 +36,10 @@
 
 ## 0.7 原件直传与分享
 
-在旧服务窗口按 Ctrl+C，再双击启动仙电造物.cmd 输入密钥，刷新并启用 DeepSeek Flash。选择附件后，点击发送才会将完整文件通过本机后端提交 DeepSeek Files API。请只上传获准外发的非敏感资料。每次最多 10 份、合计 24 MiB。支持 PDF、Word、PowerPoint、JPEG、PNG、GIF、WebP、Excel、TXT、CSV、MD、JSON。文档采用 rich_layout_recognition，图片和文本表格采用 user_data。模型引用 file_id，服务在本轮结束后尝试删除远端文件，删除失败时请查看服务端提示。后续需要查阅原件时需再次选择。在线不发送本地摘录。原生 STEP、STL、ZIP 不支持，离线本地解析不等于云模型读图。
+在旧服务窗口按 Ctrl+C，再双击启动仙电造物.cmd 输入密钥，刷新并启用 DeepSeek Flash。选择附件后，点击发送才会将完整文件通过本机后端提交 DeepSeek Files API。请只上传获准外发的非敏感资料。每次最多 10 份、合计 24 MiB。支持 PDF、Word、PowerPoint、JPEG、PNG、GIF、WebP、Excel、TXT、CSV、MD、JSON。文档采用 rich_layout_recognition，图片和文本表格采用 user_data。模型引用 file_id，服务在本轮结束后尝试删除远端文件，删除失败时请查看服务端提示。后续需要查阅原件时需再次选择。在线不发送本地摘录。STEP 和 STL 通过上方的选图流程分析。ZIP 不直接上传。
 
 文档按每份最多 1000 页在本地按上限保守计入 1.5 元，不代表真实扣款。详见 [官方说明](https://api-docs.deepseek.com/zh-cn/guides/document_parsing/)。当前版本只通过模拟服务字节一致性与流程测试，生产接口待实测。
 
 只分享根目录的 仙电造物-离线审阅.html。下载到电脑后用新版 Edge 或 Chrome 打开。可断网体验，无需账号或密钥，反馈只在审阅者浏览器里保存。提交后再次打开反馈，选择导出已提交意见，自行回传文本。导出包含当前浏览器审阅记录，请先检查。无云端 AI。
 
 开发维护时编辑 template.html 和 attachments.js，执行 node 06_部署与维护/package.cjs 生成 index.html 及单文件审阅版。不要直接编辑生成文件。pdf-bundle.js 内置 PDF.js 及 Apache 2.0 许可。使用 node 05_测试与反馈/files.cjs 测试，依赖 Playwright、JSZip、pdf-lib 和 Edge。
-

@@ -7,6 +7,8 @@ function change(t,status,event){
  notify('XD-'+t.id+' · '+event);render()
 }
 function submitTask(d){
+ if(filing||parsing)return toast('请等待文件处理完成')
+ if(sourceFiles.length)return toast('还有待处理的原件，请先发送、仅留档或移除')
  if(!d.title.trim())return toast('请填写名称')
  if(page==='chat')d.preferred=current().draft.preferred
  const suggestion=page==='chat'&&current()?.suggestion
@@ -18,7 +20,7 @@ function submitTask(d){
 function editor(){
  modal(edit.t?'修订工艺方案':'确认推荐工艺表',`<p>${esc(edit.d.title)} · ${esc(edit.d.material||'材料待议')} · ${esc(edit.d.qty||'待定')} 件</p>
  <p class="muted">${esc(edit.origin||"人工修订")}。请核对工序顺序、设备和检查要求。设备为候选资源，需由负责人核实。</p>
- <div id="draftRows"></div><div class="row"><select id="choose" style="flex:1">${ops.map(o=>'<option value="'+o.key+'">'+o.family+' / '+o.name+'</option>').join('')}</select>${btn('＋ 加一道',"edit.rows.push(op($('#choose').value));draftRows()")}</div><hr>
+ ${!edit.t&&page==='chat'?'<p>随工单送审的原件 · '+(current().materials||[]).map(f=>esc(f.name)).join('、')+'</p>':''}<div id="draftRows"></div><div class="row"><select id="choose" style="flex:1">${ops.map(o=>'<option value="'+o.key+'">'+o.family+' / '+o.name+'</option>').join('')}</select>${btn('＋ 加一道',"edit.rows.push(op($('#choose').value));draftRows()")}</div><hr>
  ${edit.t?field('调整说明','reason','','area'):''}<div class="bar"><small id="count"></small>${pri(edit.t?'发回需求方确认':'确认工艺并送审','commitPlan()')}</div>`)
  dlg.classList.add('wide');draftRows();dlg.scrollTop=0
 }
@@ -38,7 +40,7 @@ function commitPlan(){
  change(t,'方案复核','工艺修订 V'+t.v+' · '+reason)
  }else{
  const id=Date.now()
- const order={...d,id,owner:d.owner||db.user,v:1,history:[],rows,archive:[],signs:{},messages:[],step:0,route:'待评估'}
+ const order={...d,materials:page==='chat'?[...current().materials||[]]:[],id,owner:d.owner||db.user,v:1,history:[],rows,archive:[],signs:{},messages:[],step:0,route:'待评估'}
  db.tasks.unshift(order)
  if(page==='chat'){current().task=id;current().draft=d}
  dispatch(order);go((page==='admin'?'admin/':'task/')+id)
@@ -103,6 +105,7 @@ function detail(ad=false){
  return section(ad?'工艺与订单':'我的项目',`<div class="split"><div>
  <div class="panel"><div class="bar"><small>XD-${t.id} · ${esc(t.owner)}</small>${tag(t.status)}</div><h2>${esc(t.title)}</h2>
  <p>${esc(t.material||'材料待议')} · ${esc(t.qty||'待定')} 件　期望交付 ${esc(t.due||'待协商')}</p><p class="pre muted">${esc(t.info)}</p>
+ ${materialPanel(t)}
  ${t.reason?'<p>本版调整 · '+esc(t.reason)+'</p>':''}
  <div class="bar"><h3>${progress?'加工进度':'工艺确认'} · V${t.v}</h3>${btn('导出 CSV','exportSheet()')}</div>
  ${progress?'<p>已完成 '+t.step+' / '+t.rows.length+' 道工序　'+(t.rows[t.step]?.name||'全部完成')+'</p><div class="meter" style="width:'+100*t.step/t.rows.length+'%"></div>':''}

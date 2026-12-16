@@ -1,4 +1,4 @@
-// All parsing is local. No attachment bytes are stored in browser storage.
+// Local preview and order storage are separate.
 const MB=1048576, utf=new TextDecoder(),fail=m=>{throw Error(m)}
 const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength)
 function archive(b,budget){
@@ -175,29 +175,44 @@ async function parseFiles(selected){
 }
 let originals=[]
 let extracts=[],parsing=false
-function clearAttachments(){originals=[];files=[];extracts=[];if($('#upload'))$('#upload').value='';if($('#files'))$('#files').innerHTML=''}
+function clearAttachments(){sourceFiles=[];scene=null;viewNote="";originals=[];files=[];extracts=[];if($('#upload'))$('#upload').value='';if($('#files'))$('#files').innerHTML=''}
 function previewAttachments(){
- modal('附件内容预览', '<p class="muted">离线预览，不上传。PDF 最多前 40 页，仅提取文字层。</p>'+extracts.map((item,i)=>'<div class="list">'+(item.error?esc(item.name)+' · '+esc(item.error):'<label><input type="checkbox" '+(item.use?'checked':'')+' onchange="extracts['+i+'].use=this.checked"> '+esc(item.name)+(item.cut?' · 已截取':'')+'</label><textarea oninput="extracts['+i+'].content=this.value">'+esc(item.content)+'</textarea>')+'</div>').join('')+pri('完成预览','syncFiles();dlg.close()'))
+ modal('附件内容预览', '<p class="muted">勾选仅影响本地分析，整批原件随工单留档。PDF 最多前 40 页，仅提取文字层。</p>'+extracts.map((item,i)=>'<div class="list">'+(item.error?esc(item.name)+' · '+esc(item.error):'<label><input type="checkbox" '+(item.use?'checked':'')+' onchange="extracts['+i+'].use=this.checked"> '+esc(item.name)+(item.cut?' · 已截取':'')+'</label><textarea oninput="extracts['+i+'].content=this.value">'+esc(item.content)+'</textarea>')+'</div>').join('')+pri('完成预览','syncFiles();dlg.close()'))
  dlg.onclose=()=>{syncFiles();dlg.onclose=null}
 }
 function syncFiles(){
  files=extracts.filter(x=>x.use&&x.content.trim()).map(x=>x.name)
  if($('#files'))$('#files').innerHTML=extracts.length?btn('附件 '+files.length+' / '+extracts.length+' · 预览','previewAttachments()')+btn('移除','clearAttachments()'):''
+ showPending()
 }
 async function attach(el){
- if(waiting||parsing)return
- const list=Array.from(el.files)
+ if(waiting||parsing||filing)return
+ let list=Array.from(el.files)
  if(!list.length)return
+ if(sourceFiles.length){el.value='';return toast('请先发送、仅留档或移除本批文件，再添加下一批')}
+ if(list.reduce((n,f)=>n+f.size,0)>100*MB)return toast('每批最多 100 MiB，请分批添加')
  clearAttachments()
+ sourceFiles=list
+ const localOnly=msg=>{
+  files=sourceFiles.map(x=>x.name)
+  $('#files').innerHTML='<p>'+esc(msg)+'</p>'+btn('移除','clearAttachments()')
+  showPending()
+ }
+ const cad=list.filter(isCAD)
+ if(cad.length===1&&cad[0].size<=24*MB&&cad[0].size){
+  const docs=cloud?list.filter(canReadFile):[]
+  if(docs.length<10&&docs.every(f=>f.size)&&docs.reduce((n,f)=>n+f.size,0)<24*MB)return openModel([...cad,...docs],el)
+ }
  if(cloud){
-  if(list.some(f=>!/[.](pdf|docx?|pptx?|jpe?g|png|gif|webp|txt|csv|md|json|xlsx?)$/i.test(f.name))){
-   modal('未发送附件','DeepSeek 未提供 STEP、STL 或 ZIP 的原生三维读取接口。请直接提供模型不同视角的原图或含剖视图的 PDF。此批文件未上传，不会转成摘要。')
+  list=list.filter(canReadFile)
+  if(!list.length||list.length>10||list.reduce((n,f)=>n+f.size,0)>24*MB||list.some(f=>!f.size)){
+   localOnly('本批仅留档，可同时发送文字。AI 每轮可分析一个模型，或最多 10 份合计 24 MiB 的文档和图片。')
    return
   }
-  if(!aiState?.originals)return modal('需要新版服务','请关闭旧服务并重新运行启动脚本，使用 DeepSeek Flash。当前未上传任何资料。')
-  if(list.length>10||list.reduce((n,f)=>n+f.size,0)>24*MB||list.some(f=>!f.size))return toast('请选择 1 至 10 个非空文件，合计不超过 24 MiB')
   originals=list;files=list.map(x=>x.name)
-  $('#files').innerHTML=files.map(esc).join(' · ')+btn('移除','clearAttachments()')+'<p>点击发送会将完整原件上传到 DeepSeek。仅限允许外发的资料，本轮结束后请求删除。文档按每份 1.5 元上限计入本地预算，实际费用见官方账单。</p>'
+  $('#files').innerHTML=files.map(esc).join(' · ')+btn('移除','clearAttachments()')+'<p>点击发送只将上方列出的原件上传到 DeepSeek。仅限允许外发的资料，本轮结束后请求删除。文档按每份 1.5 元上限计入本地预算，实际费用见官方账单。</p>'
+  showPending()
+  if(attachmentIssue())await checkAttachments()
   return
  }
  parsing=true;$('#files').textContent='正在本机解析…'
@@ -211,5 +226,5 @@ async function attach(el){
    if(x.use)left-=x.content.length
   }
   extracts=items;syncFiles();previewAttachments()
- }catch(e){toast(e.message);clearAttachments()}finally{parsing=false}
+ }catch(e){localOnly(e.message+" · 可直接留档")}finally{parsing=false}
 }
