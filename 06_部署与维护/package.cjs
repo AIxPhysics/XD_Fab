@@ -29,12 +29,24 @@ if(process.argv.includes('--pages')){
   else write(name,read(name).replaceAll('离线审阅','在线模拟').replaceAll('离线预览','本地预览').replaceAll('本地原型 v0.9','在线模拟 v0.9').replace(/url\((hero|grid)\.png\)/g,'none'))
  }
  write('examples.js',fs.readFileSync(path.join(__dirname,'examples.js')))
- write('occt.bin',require('node:zlib').gzipSync(worker,{level:9}))
+ const binary=require('node:zlib').gzipSync(worker,{level:9})
+ const size=Math.ceil(binary.length/8)
+ for(let i=0;i<8;i++)write('step-'+i+'.bin',binary.subarray(i*size,(i+1)*size))
  write('licenses.txt','occt-import-js 0.0.23 https://github.com/kovacsv/occt-import-js\n'+licenses)
  write('model.js','const workerSource='+JSON.stringify(read('model-worker.js'))+';let occtSource;\n'+read('model.js').replace('   url=URL.createObjectURL',`   if(step&&!occtSource){
-    const r=await fetch('occt.bin',{signal:AbortSignal.timeout(120000)})
-    if(!r.ok)throw Error('三维组件加载失败，请刷新重试')
-    occtSource=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()
+    let done=0
+    const info=document.querySelector('#files')
+    const parts=await Promise.all(Array.from({length:8},async(_,i)=>{
+     for(let k=0;k<3;k++)try{
+      const r=await fetch('step-'+i+'.bin',{signal:AbortSignal.timeout(35000)})
+      if(!r.ok)throw Error()
+      const data=await r.arrayBuffer()
+      done++
+      if(info&&parsing)info.textContent='加载三维组件 '+done+' / 8 · 模型在本机解析'
+      return data
+     }catch{if(k===2)throw Error('三维组件下载中断，请检查网络后重试')}
+    }))
+    occtSource=await new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).text()
    }
    url=URL.createObjectURL`))
  const inline=name=>fs.readFileSync(path.join(out,name),'utf8')
