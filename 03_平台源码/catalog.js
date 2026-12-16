@@ -152,3 +152,6 @@ function about(i){
 function start(i,k){const c=newChat(i);c.draft.preferred=k||'';c.draft.title=k?op(k).name:'';c.log.push(caps[i][3]+'。请描述样件和要求。');save();go('chat')}
 function home(){files=[];return `<div class="hero"><div class="wrap"><div class="intro"><div class="eyebrow">XIDIAN　 /　 FABRICATION STUDIO</div><h1>让想象<span>，</span>成形。</h1><p>仙电造物　·　从灵感到实物的智能制造工坊</p>${compose()}<div class="row quick">${[0,11,3,12].map(i=>btn(names[i],'start('+i+')')).join('')}</div></div></div></div>`+section('制造能力',cards(),btn('探索全部工艺 '+icon('next'),"go('cap')",'blue'))+section('造物社区',feed(6),btn('进入社区 '+icon('next'),"go('cases')",'blue'))}
 function gallery(ex){return ex?community():section('制造能力','<p class="muted">从想做的东西找到工艺，点开查看工序与设备建议。图片均为示意。</p>'+cards(tiles.length))}
+
+
+if(typeof module!=='undefined') module.exports={ops,names}

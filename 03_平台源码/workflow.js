@@ -9,12 +9,15 @@ function change(t,status,event){
 function submitTask(d){
  if(!d.title.trim())return toast('请填写名称')
  if(page==='chat')d.preferred=current().draft.preferred
- edit={d,rows:recommend(d)}
+ const suggestion=page==='chat'&&current()?.suggestion
+ const same=suggestion&&suggestion.fingerprint===fingerprint(d)
+ if(waiting)return toast('请等 AI 返回工艺建议')
+ edit={d,rows:same?suggestion.steps.map(op):recommend(d),origin:same?suggestion.model+' 推荐草案':suggestion?'需求单有修改，当前按本地规则重新匹配':'本地规则草案'}
  editor()
 }
 function editor(){
  modal(edit.t?'修订工艺方案':'确认推荐工艺表',`<p>${esc(edit.d.title)} · ${esc(edit.d.material||'材料待议')} · ${esc(edit.d.qty||'待定')} 件</p>
- <p class="muted">规则模拟 AI 推荐。请核对工序顺序、设备和检查要求。设备为候选资源，需由负责人核实。</p>
+ <p class="muted">${esc(edit.origin||"人工修订")}。请核对工序顺序、设备和检查要求。设备为候选资源，需由负责人核实。</p>
  <div id="draftRows"></div><div class="row"><select id="choose" style="flex:1">${ops.map(o=>'<option value="'+o.key+'">'+o.family+' / '+o.name+'</option>').join('')}</select>${btn('＋ 加一道',"edit.rows.push(op($('#choose').value));draftRows()")}</div><hr>
  ${edit.t?field('调整说明','reason','','area'):''}<div class="bar"><small id="count"></small>${pri(edit.t?'发回需求方确认':'确认工艺并送审','commitPlan()')}</div>`)
  dlg.classList.add('wide');draftRows();dlg.scrollTop=0

@@ -4,3 +4,6 @@ node_modules/
 *.log
 /04_制造知识库/
 
+
+
+/.xdfab/
