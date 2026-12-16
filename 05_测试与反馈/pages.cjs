@@ -25,7 +25,8 @@ const base='https://aixphysics.github.io/XD_Fab/'
  await p.waitForSelector('#prompt')
  assert(await p.evaluate(()=>window.reviewMode&&!localServer))
  await p.setInputFiles('#upload',__dirname+'/rounded-cube.step')
- await p.waitForSelector('#modelview',{timeout:60000})
+ await p.waitForSelector('dialog[open]',{timeout:150000})
+ if(!await p.locator('#modelview').count())throw Error(await p.innerText('dialog'))
  console.log('Pages PASS')
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

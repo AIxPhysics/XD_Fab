@@ -29,12 +29,12 @@ if(process.argv.includes('--pages')){
   else write(name,read(name).replaceAll('离线审阅','在线模拟').replaceAll('离线预览','本地预览').replaceAll('本地原型 v0.9','在线模拟 v0.9').replace(/url\((hero|grid)\.png\)/g,'none'))
  }
  write('examples.js',fs.readFileSync(path.join(__dirname,'examples.js')))
- write('occt.txt',worker)
+ write('occt.bin',require('node:zlib').gzipSync(worker,{level:9}))
  write('licenses.txt','occt-import-js 0.0.23 https://github.com/kovacsv/occt-import-js\n'+licenses)
  write('model.js','const workerSource='+JSON.stringify(read('model-worker.js'))+';let occtSource;\n'+read('model.js').replace('   url=URL.createObjectURL',`   if(step&&!occtSource){
-    const r=await fetch('occt.txt')
+    const r=await fetch('occt.bin',{signal:AbortSignal.timeout(120000)})
     if(!r.ok)throw Error('三维组件加载失败，请刷新重试')
-    occtSource=await r.text()
+    occtSource=await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text()
    }
    url=URL.createObjectURL`))
  const inline=name=>fs.readFileSync(path.join(out,name),'utf8')
