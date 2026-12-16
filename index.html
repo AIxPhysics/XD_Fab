@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>在线演示 · 仙电造物 · XD FAB</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css">
+<body><script>
+window.reviewMode=true
+function exportOpinions(){
+ const list=db.feedback.map(f=>[f.time,f.owner||'匿名',f.type,f.rating,f.body].filter(Boolean).join(' · '))
+ if(!list.length)return toast('请先提交反馈')
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\ufeff'+list.join('\r\n\r\n')],{type:'text/plain;charset=utf-8'}))
+ a.download='仙电造物-审阅意见.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+</script><header></header><main></main><dialog></dialog><div id="toast" role="status"></div>
+<script src="catalog.js"></script><script src="workflow.js"></script><script src="community.js"></script><script src="pdf-bundle.js"></script><script src="attachments.js"></script><script src="materials.js"></script><script src="model.js"></script><script src="ai.js"></script><script src="app.js"></script>
+<script src="examples.js"></script></body></html>
